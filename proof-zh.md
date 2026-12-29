@@ -12,7 +12,7 @@ B=\sum_{\sigma\in\mathrm{Gal}(\overline{\mathbb Q}/\mathbb Q)}
  \mathbb Z\,\sigma[\mu],\qquad A=\Pi/B.
 $$
 
-Weyl 群在 $\Pi$ 上作用平凡。这里要保留挠子群。$\Pi$ 到 $G^{\mathrm{ab}}$ 的余特征标格的核有限。若 $\mu$ 的共轭在这个格中连有理满秩都达不到，则 Hodge 映射会落进一个真子环面的原像，与 $G$ 的极小性矛盾。因此 $A$ 有限。令 $f:G^\sharp\to G$ 为基本群像是 $B$ 的连通中心同源。$B=\Pi$ 就是 Hodge 极大性。
+Weyl 群在 $\Pi$ 上作用平凡。这里要保留挠子群。 $\Pi$ 到 $G^{\mathrm{ab}}$ 的余特征标格的核有限。若 $\mu$ 的共轭在这个格中连有理满秩都达不到，则 Hodge 映射会落进一个真子环面的原像，与 $G$ 的极小性矛盾。因此 $A$ 有限。令 $f:G^\sharp\to G$ 为基本群像是 $B$ 的连通中心同源。 $B=\Pi$ 就是 Hodge 极大性。
 
 使用两个输入。
 
@@ -32,13 +32,13 @@ $$
 
 ## 2. 把中心覆盖和惯性放进同一个商群
 
-取中心扩张 $1\to Z\to H\to G\to1$，其中 $Z$ 是拟平凡环面，$H^{\mathrm{der}}=G^{\mathrm{sc}}$。可以把 $G^{\mathrm{sc}}\times Z(G)^\circ\to G$ 的有限核嵌入拟平凡环面并作推出。令 $S=H/H^{\mathrm{der}}$，$P_0=G/G^{\mathrm{der}}$。提升极大环面再除去对应的余根格，得正合列
+取中心扩张 $1\to Z\to H\to G\to1$，其中 $Z$ 是拟平凡环面， $H^{\mathrm{der}}=G^{\mathrm{sc}}$。可以把 $G^{\mathrm{sc}}\times Z(G)^\circ\to G$ 的有限核嵌入拟平凡环面并作推出。令 $S=H/H^{\mathrm{der}}$， $P_0=G/G^{\mathrm{der}}$。提升极大环面再除去对应的余根格，得正合列
 
 $$
 0\longrightarrow X_\ast(Z)\longrightarrow X_\ast(S)\longrightarrow\Pi\longrightarrow0.
 $$
 
-记 $O=\mathbb Z_\ell$，$D_\ell$ 为单连通覆盖整点在 $K_\ell=G(O)$ 中的像。对充分大的 $\ell$，由 Lang 定理和光滑提升，$H(O)$ 到 $G(O)$ 及 $S(O)$ 都满射。提升 $G(O)$ 中元素到 $H(O)$ 再投影即得
+记 $O=\mathbb Z_\ell$， $D_\ell$ 为单连通覆盖整点在 $K_\ell=G(O)$ 中的像。对充分大的 $\ell$，由 Lang 定理和光滑提升， $H(O)$ 到 $G(O)$ 及 $S(O)$ 都满射。提升 $G(O)$ 中元素到 $H(O)$ 再投影即得
 
 $$
 K_\ell/D_\ell\simeq S(O)/\mathrm{im}\, Z(O).
@@ -46,7 +46,7 @@ $$
 
 令 $S^\sharp\to S$ 的余特征标格为 $B$ 在 $X_\ast(S)$ 中的原像。把 $Z$ 通过自然的图嵌入 $H\times_S S^\sharp$ 再取商，就得到 $G^\sharp$。故 $f(G^\sharp(O))$ 包含 $D_\ell$，在右端的像是 $\mathrm{im}\,S^\sharp(O)/\mathrm{im}\,Z(O)$。
 
-在充分大的素数处环面同源在主单位群上是同构。对未分歧环面 $T_0$，记 $Y=X_\ast(T_0)$。选定相容的素于 $\ell$ 的单位根后，$T_0(\mathbb F_\ell)$ 等同于 $Y\otimes\mathbb Q/\mathbb Z$ 上 $\ell\theta_\ell-1$ 的核。该算子在有理数和 $\mathbb Z_\ell$ 上都可逆，故由连接同态得到 $Y/(\ell\theta_\ell-1)Y$。对两个环面使用同一选择并取余核，即得所求商群公式的右端。
+在充分大的素数处环面同源在主单位群上是同构。对未分歧环面 $T_0$，记 $Y=X_\ast(T_0)$。选定相容的素于 $\ell$ 的单位根后， $T_0(\mathbb F_\ell)$ 等同于 $Y\otimes\mathbb Q/\mathbb Z$ 上 $\ell\theta_\ell-1$ 的核。该算子在有理数和 $\mathbb Z_\ell$ 上都可逆，故由连接同态得到 $Y/(\ell\theta_\ell-1)Y$。对两个环面使用同一选择并取余核，即得所求商群公式的右端。
 
 ## 3. 为什么 Hodge 共轭能生成局部所需的整个格
 
@@ -68,7 +68,7 @@ $$
 u_v:\mathrm{Res}_{L_v/\mathbb Q_\ell}\mathbb G_m\longrightarrow S.
 $$
 
-令 $\chi_v$ 为相应 Lubin–Tate 特征标，$\eta=u_v\chi_v$。它在惯性上取遍 $u_v(O_{L_v}^{\times})$。原表示与 $\eta$ 投影到 $P_0$ 之后的比值是余特征标为零的晶体表示。由 [Wintenberger 的提升判据](https://math.stanford.edu/~conrad/papers/locchar.pdf#page=22)，它在惯性上可经每个乘法映射提升。各提升的像都在局部环面最大紧子群内，而紧交换群的全部幂子群之交在此为平凡群，可在有限商上检验。
+令 $\chi_v$ 为相应 Lubin–Tate 特征标， $\eta=u_v\chi_v$。它在惯性上取遍 $u_v(O_{L_v}^{\times})$。原表示与 $\eta$ 投影到 $P_0$ 之后的比值是余特征标为零的晶体表示。由 [Wintenberger 的提升判据](https://math.stanford.edu/~conrad/papers/locchar.pdf#page=22)，它在惯性上可经每个乘法映射提升。各提升的像都在局部环面最大紧子群内，而紧交换群的全部幂子群之交在此为平凡群，可在有限商上检验。
 
 因此惯性上的二元组 $(\rho_\ell,\eta)$ 落在 $G\times_{P_0}S$。自然映射 $H\to G\times_{P_0}S$ 是中心同源。先提升第一坐标的余特征标，再用 $X_\ast(Z)$ 校正第二坐标，得到整个二元组的余特征标提升。再次应用提升判据并利用有限态射的赋值判据，得到整点上的提升。故在第 2 节的商群里，惯性恰给出 $u_v(O_{L_v}^{\times})$ 的像。
 
@@ -80,7 +80,7 @@ $$
 
 ## 5. 一个扩域同时处理所有素数
 
-若 $c$ 界住所有局部指数，就把单连通群整点的陪集作用映到至多 $c$ 个字母的置换群。当 $\ell>c$ 时，同余核是 pro-$\ell$ 群，作用平凡。剩下的有限域点群由 $\ell$ 幂阶幺幂元生成，也作用平凡。因此 $D_\ell$ 包含在局部 Galois 像中，进而第 4 节给出所需下界。
+若 $c$ 界住所有局部指数，就把单连通群整点的陪集作用映到至多 $c$ 个字母的置换群。当 $\ell>c$ 时，同余核是有限 $\ell$ 群的逆极限，作用平凡。剩下的有限域点群由 $\ell$ 幂阶幺幂元生成，也作用平凡。因此 $D_\ell$ 包含在局部 Galois 像中，进而第 4 节给出所需下界。
 
 反向包含需要同一个扩域。局部 Galois 像模去 $f(G^\sharp(O))$ 后阶数至多为 $|A|$。在所有 $\ell$ 上方它不分歧，在其他地方只可能于原系统的固定坏素点分歧。由 Hermite–Minkowski 定理，这些有限商只切出有限多个数域。取合成域，再为有限多个遗漏的系数素数取一次有限扩域，即得所有素数处的上界。
 
@@ -94,11 +94,11 @@ $$
 
 将光滑射影族铺开到常数域上的光滑几何连通底。几何单值固定有理 $G$ 不变张量，由固定部分定理它们在所有纤维保持 Hodge 型。沿路径的 Hodge 余特征标落在 $G$ 中，且共轭类型不变，因为固定权列表只允许有限多个闭的半单轨道。
 
-固定一个辅助素数 $r$，把该处紧像记为 $C$。取开正规有限生成 pro-$r$ 子群 $N$，其 Frattini 子群 $\Phi(N)$ 开且正规。Hilbert 不可约性给出一个闭点，使纤维像满射到 $C/\Phi(N)$。于是它与 $N$ 的交满射到 $N/\Phi(N)$，纤维像就是 $C$。由有理比较，该纤维的 Mumford–Tate 群仍是 $G$，并且 $B$ 不变。
+固定一个辅助素数 $r$，把该处紧像记为 $C$。取开正规且拓扑有限生成的子群 $N$，使它是有限 $r$ 群的逆极限，其 Frattini 子群 $\Phi(N)$ 开且正规。Hilbert 不可约性给出一个闭点，使纤维像满射到 $C/\Phi(N)$。于是它与 $N$ 的交满射到 $N/\Phi(N)$，纤维像就是 $C$。由有理比较，该纤维的 Mumford–Tate 群仍是 $G$，并且 $B$ 不变。
 
 扩张常数域后，闭点给出截面，其像已在覆盖整点像内开。这提供下界。为证明上界，把几何基本群的像投到所有好素数处第 2 节商群的乘积。这个像是拓扑有限生成的交换群，且被固定整数 $\exp(A)$ 消去，因此有限。取核并处理有限个坏素数就能使整个像落入所要求的群，同时保留截面给出的开子群。
 
-若 $G\to R$ 满射，$G^\sharp\to R$ 的基本群像恰为投影 Hodge 类的共轭所生成的格。除去核的单位连通分支后，得到的中心同源正是 $R^\sharp\to R$。所以 $G^\sharp\to R^\sharp$ 核连通，在所有充分大素数处整点满射。由此结论传到相容的张量子商。借助射影直线的二次上同调及其对偶可处理 Tate 扭转。对光滑固有簇，取光滑射影的次数一修改，用拉回与推出分裂上同调。
+若 $G\to R$ 满射， $G^\sharp\to R$ 的基本群像恰为投影 Hodge 类的共轭所生成的格。除去核的单位连通分支后，得到的中心同源正是 $R^\sharp\to R$。所以 $G^\sharp\to R^\sharp$ 核连通，在所有充分大素数处整点满射。由此结论传到相容的张量子商。借助射影直线的二次上同调及其对偶可处理 Tate 扭转。对光滑固有簇，取光滑射影的次数一修改，用拉回与推出分裂上同调。
 
 最后，对有理混合 Nori 动机，另假设分次对象来自上述相容子商，且联合像与幺幂根的交在幺幂根的有限阿代尔点内开。令 $R$ 为权分次对象的 Mumford–Tate 群。用 Levi 分解和核像指数公式便得，经过有限扩域，整个联合像开当且仅当权分次对象 Hodge 极大。这部分依赖 [Goel 混合稿的额外输入](https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/blob/c9be9f38715cc2fa10a478012118efa5591d67e1/integral_mumford_tate_mixed_motives_v5.tex#L82-L101)，纯情形不需要该输入。
 
@@ -106,7 +106,7 @@ $$
 
 独立的[定理 F](frobenius.md)说明还可以用群内的 Frobenius 共轭类比较替代输入 2 的局部周期等式。仍须假设复周期轨道给出代数主齐性空间。以下给出其算术步骤，完整的附加假设见附录第 1、6 节。
 
-固定整数 $m>1$。对数域 $F$ 取足够大的有限 Galois 域 $E/\mathbb Q$，包含 $F$ 的正规闭包、$m$ 次单位根和所需的分裂域。令 $M$ 为按 $F$ 的各嵌入标记的 $\mu_m$ 的直和，$C=\Pi\otimes\mu_m$。若 $[\mu]$ 在 $F$ 上不变，则有等变映射
+固定整数 $m>1$。对数域 $F$ 取足够大的有限 Galois 域 $E/\mathbb Q$，包含 $F$ 的正规闭包、 $m$ 次单位根和所需的分裂域。令 $M$ 为按 $F$ 的各嵌入标记的 $\mu_m$ 的直和， $C=\Pi\otimes\mu_m$。若 $[\mu]$ 在 $F$ 上不变，则有等变映射
 
 $$
 P:M\to C,\qquad
@@ -115,9 +115,9 @@ $$
 
 在大系数素数 $h$，记 $\theta$ 为 $E$ 中所选素点对应的算术 Frobenius。局部互反取一致化元对应算术 Frobenius 的约定。由中心同源和剩余单位群的 Kummer 映射，惯性给出 $e_h:M_\theta\to C_\theta$，下标表示取余不变量。定理 F 得到的是映射等式 $e_h=P_\theta$。
 
-选取度一素点 $v=(\alpha)$，使 $q=Nv$ 在 $E$ 完全分裂，且满足固定射线条件与强正则性。以 $m\Pi$ 对应的中心覆盖提升 $v$ 的 Frobenius 共轭类。强正则性保证所有提升的共轭类构成 $C$ 的主齐性空间，给出 $d_v\in H^1(\mathbb Q,C)$。令 $z_\alpha\in H^1(\mathbb Q,M)$ 为生成元的 Kummer 类。由整体互反，在任意允许的系数素数上，$d_v$ 的 Frobenius 值等于 $e_h$ 作用于 $z_\alpha$ 的 Frobenius 值。
+选取度一素点 $v=(\alpha)$，使 $q=Nv$ 在 $E$ 完全分裂，且满足固定射线条件与强正则性。以 $m\Pi$ 对应的中心覆盖提升 $v$ 的 Frobenius 共轭类。强正则性保证所有提升的共轭类构成 $C$ 的主齐性空间，给出 $d_v\in H^1(\mathbb Q,C)$。令 $z_\alpha\in H^1(\mathbb Q,M)$ 为生成元的 Kummer 类。由整体互反，在任意允许的系数素数上， $d_v$ 的 Frobenius 值等于 $e_h$ 作用于 $z_\alpha$ 的 Frobenius 值。
 
-在 $E$ 上两个类都是同态。由完全分裂处的 Chebotarev 定理，$\ker z_\alpha\subseteq\ker d_v$。在 $q$ 上方选定的局部惯性中，生成元仅在一个嵌入坐标有赋值一，故 $z_\alpha$ 取遍该坐标的 $\mu_m$。由晶体 Frobenius 的整分解 $b_v\mu(q)\in G(\mathbb Z_q)$，$d_v$ 在同一个惯性群上恰为 $-[\mu]$ 作用于此坐标。取共轭便确定所有坐标。因此 $d_v-Pz_\alpha$ 来自 $H^1(\mathrm{Gal}(E/\mathbb Q),C)$。
+在 $E$ 上两个类都是同态。由完全分裂处的 Chebotarev 定理， $\ker z_\alpha\subseteq\ker d_v$。在 $q$ 上方选定的局部惯性中，生成元仅在一个嵌入坐标有赋值一，故 $z_\alpha$ 取遍该坐标的 $\mu_m$。由晶体 Frobenius 的整分解 $b_v\mu(q)\in G(\mathbb Z_q)$， $d_v$ 在同一个惯性群上恰为 $-[\mu]$ 作用于此坐标。取共轭便确定所有坐标。因此 $d_v-Pz_\alpha$ 来自 $H^1(\mathrm{Gal}(E/\mathbb Q),C)$。
 
 最后对任意给定的 $h$，再取一个在 $E$ 中具有相同实际 Frobenius 的辅助素数 $h'$。可在挑选同一个 $v$ 时使 $z_\alpha$ 在 $h$ 处取任意指定值，而在 $h'$ 处取零。上述来自有限群的差值在两处相等，由 $h'$ 处知它为零。这就证明了 $e_h=P_\theta$，也覆盖非分裂素数。
 
