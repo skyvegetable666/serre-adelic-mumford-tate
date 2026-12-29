@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,enumitem,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18324C}
+\definecolor{sea}{HTML}{016C69}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Research draft},pdftitle={An adjoint trace criterion for adelic Galois genericity}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Adelic Galois genericity}
+\fancyhead[R]{\small\color{sea}Adjoint trace criterion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=4pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A_f}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\GQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\gsharp}{G^\sharp}
+\newcommand{\ksharp}{K^\sharp}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\zhat}{\widehat{\Z}}
+\newcommand{\barq}{\overline{\Q}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\bF}{\overline{\F}}
+\newcommand{\alg}[1]{\overline{#1}^{\,\Zar,\circ}}
+\newcommand{\Afinite}{\mathbb A_f}
+
+\newcommand{\fh}{\mathfrak h}
+\newcommand{\fz}{\mathfrak z}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Tr}{\mathrm{tr}}
+\newcommand{\rk}{\mathrm{rank}}
+\newcommand{\Jac}{\mathrm{rad}}
+\newcommand{\OO}{\mathcal O}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{sea} RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\par
+\vspace{10pt}
+{\LARGE\bfseries\color{navy} An adjoint trace criterion for\\[3pt] adelic Galois genericity\par}
+\vspace{6pt}
+{\large Geometric monodromy and the role of its centralizer}
+\end{center}
+
+\begin{abstract}
+For a smooth proper family we characterize adelic openness at a scheme point by two trace ranks in characteristic zero and in the residue fields. Their difference detects every geometric simple Lie ideal and separates it from the centralizer, even when the fiber representation is not semisimple. The criterion uses classical inputs and works over finitely generated fields of characteristic zero. In the one-prime question of Cadoret and Kret it leaves a specific transfer problem. At one number-field specialization it suffices to control the integral orbit of a single tuple, the matrix units under simultaneous conjugation. We separate this additional hypothesis from the equivalence proved here.
+\end{abstract}
+
+\section{The two tests}
+
+Let $S$ be a smooth geometrically connected separated variety over a finitely generated field $k$ of characteristic zero. Use a finite direct sum of groups $R^{d_i} f_{i*}$ for smooth proper morphisms $f_i:X_i\to S$. Work with all primes, modulo torsion in the integral cohomology. Let $s$ be any scheme point. Embed $k(s)$ in $\C$, use the resulting complex point as base point, and write $V$ for the free integral Betti lattice of rank $n$. Comparison with finite coefficients and smooth proper base change give images
+\[
+ \Gamma=\rho(\pi_1(S)),\qquad \Delta=\rho(\pi_1(S_{\bar k})),\qquad
+ C=\rho_s(G_{k(s)})\ \subseteq\ \Gamma\ \subseteq\ \GL(V\otimes\zhat).
+\]
+Here $G_F$ denotes the absolute Galois group. A subscript $\ell$ denotes projection and a bar denotes reduction. Put $L(D)=\alg{D}$ for the connected algebraic closure of a local subgroup.
+
+Let $\Delta_{\rm top}\subseteq\GL(V)$ be the topological monodromy. Its closure in the product is $\Delta$ by comparison and invariance of the geometric fundamental group under algebraically closed extension in characteristic zero. Write
+\[
+ H=\alg{\Delta_{\rm top}}\subseteq\GL(V_\Q),\qquad
+ \fh=\Lie H,\qquad \fz=\End_H(V_\Q),\qquad \fn=\fh\oplus\fz .
+\]
+$H$ is semisimple by Deligne's monodromy theorem \cite[Cor.~4.2.9]{Del}. Apply the pure statement to each summand. The radical of the connected joint group maps into the radical of every connected projection and is therefore trivial. The connected local geometric groups are $H_{\Q_\ell}$, since density of rational matrices persists under field extension. Thus $\Gamma_\ell$ normalizes $H_{\Q_\ell}$. Its conjugation action preserves all three spaces. We have
+\[
+ N=N_{\GL(V_\Q)}(H),\qquad Z=Z_{\GL(V_\Q)}(H),\qquad
+ \Lie N=\fn,\quad \Lie Z=\fz .
+\]
+Indeed every derivation of the semisimple Lie algebra is inner and $H$ is connected. The intersection $\fh\cap\fz$ is zero. Write
+\[
+ \fh_{\barq}=\bigoplus_{i=1}^t\fh_i,\qquad
+ b=\sum_{i=1}^t(\dim\fh_i)^2
+\]
+for the simple ideals and the associated integer, with $b=0$ if $H=1$. Use intersections with $\End(V)$ as lattices. All reductions below are at sufficiently large primes.
+
+For a group $D$ acting on $W$ over a field $F$ define
+\[
+ r_D(W)=\rk_F\big(\Tr_W(g^{-1}h)\big)_{g,h\in D},\qquad
+ \delta(D)=r_D(\fn)-r_D(\fz).
+\]
+The rank is the supremum over finite submatrices. The action on the two spaces is conjugation. Use the indicated base changes or reductions. Let $C_\ell^0=C_\ell\cap L(C_\ell)(\Q_\ell)$ and let $R^+$ for a subgroup of $\GL_n(\F_\ell)$ denote the subgroup generated by its $\ell$-elements.
+
+\begin{theorem}[Adjoint trace criterion]\label{th:criterion}
+The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $C$ is open in $\Gamma$.
+\item $\delta(C_\ell^0)=b$ at every prime and $\delta(\bar C_\ell^+)=b$ at all sufficiently large primes.
+\item After one fixed finite extension of $k(s)$ giving a product image $B=\prod_\ell B_\ell$ with connected local algebraic closures,
+\[
+ \delta(B_\ell)=b\ \text{ for every }\ell,\qquad
+ \delta(\bar B_\ell)=b\ \text{ for all sufficiently large }\ell .
+\]
+\end{enumerate}
+Such extensions exist. Any one of them works in \textup{(iii)}. The rational test at a single prime is equivalent to openness at that prime. No arithmetic semisimplicity or conjectural transfer of ranks is assumed.
+\end{theorem}
+
+At a prime the trace of conjugation on $\fh$ alone can fail to distinguish a diagonal subgroup of two isomorphic groups from the first factor acting independently. In the example $V=U\oplus U$ with $H=\mathrm{SL}(U)$ on the first summand only, take $\dim U=2$. The diagonal $\mathrm{SL}_2$ acts irreducibly on $\fh$ but the same adjoint representation occurs inside $\fz$ on the second summand. Here $r_D(\fh)=9$ and $\delta(D)=0$. The first factor by itself has $r_D(\fh)=\delta(D)=9$. These are characteristic-zero examples of the linear algebra.
+
+The one-prime prediction in \cite[\S3.3.2.1]{CK} would have the rational test at one prime imply both tests everywhere required. Section~\ref{sec:transfer} isolates the extra argument this needs.
+
+
+\section{What the rank difference measures}
+
+Spread $H$, its simply connected cover $H^{\scov}$, the central isogeny, $N,Z$ and the indicated Lie spaces over a localization of $\Z$. We use smooth models, with semisimple geometric fibers for the first two groups and finite \'etale isogeny kernel. For the subgroups of $\GL(V_\Q)$ use schematic closures. The conjugation actions and Lie identities persist after localization. The direct summands and simple ideals may be checked after passing to a finite splitting field and inverting finitely many more primes. In particular each ideal stays perfect and absolutely simple. Indeed surjectivity of the bracket and spanning of the full matrix algebra by words of positive length in its adjoint operators follow in characteristic zero by simplicity and Burnside's theorem. Finite witnesses remain valid after reduction. Distinct ideals commute. The direct sum remains direct in $\End(V)$ at these primes.
+
+A connected algebraic subgroup of $N$ in characteristic zero fixes the simple ideals individually. A group generated by $\ell$-elements fixes them in characteristic $\ell>t$ because it acts through a permutation group on $t$ letters. For a subgroup of $N(\Z_\ell)$ with connected generic algebraic closure its reduction also fixes them. Indeed each matrix preserves every summand over a splitting extension of $\Q_\ell$, hence preserves the intersections with the integral lattice, which give the indicated reductions.
+
+\begin{lemma}[Separation]\label{lem:sep}
+Suppose $D$ preserves each simple ideal over an algebraic closure. Work in characteristic zero or in the good reductions with $\ell>\dim\fn$. Write $A(W)$ for the linear span of its action on $W$, an associative algebra. Then $0\le\delta(D)\le b$. Over the algebraic closure the following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\delta(D)=b$.
+\item $A(\fn)$ contains $\bigoplus_i\End(\fh_i)$ acting by zero on $\fz$.
+\item $A(\fn)$ contains the actions of $\ad\fh$ on $\fn$.
+\end{enumerate}
+In this case every $D$-stable subspace of $\fn$ is a sum of whole simple ideals and a subspace of $\fz$.
+\end{lemma}
+
+\begin{proof}
+Ranks commute with scalar extension. Over the algebraic closure the rank of the trace table is the rank of $(a,b')\mapsto\Tr_W(ab')$ on $A(W)$, since the rows and columns come from spanning sets. A composition series of $W$ expresses this trace on $A(W)/\Jac A(W)$ as the sum of the usual matrix traces with the multiplicities of the corresponding simple modules. Each occurs because the action is faithful. More explicitly, the kernel on the direct sum of the composition factors is a nilpotent ideal (it lowers the filtration) and equals the Jacobson radical. Every multiplicity is nonzero in the field by the dimension bound. The matrix trace pairing is perfect in every characteristic. Consequently
+\[
+ r_D(W)=\dim A(W)/\Jac A(W).
+\]
+The map $A(\fn)\twoheadrightarrow A(\fz)$ carries radicals onto radicals by the semisimplicity of a quotient of a semisimple finite-dimensional algebra. Its kernel $I$ lies in $\bigoplus_i\End(\fh_i)$, so
+\[
+ \delta(D)=\dim I-\dim(I\cap\Jac A(\fn))\le\dim I\le b .
+\]
+Equality forces $I$ to be the entire displayed block algebra. Conversely that algebra has zero intersection with the radical, since the intersection is a nilpotent ideal in a product of matrix algebras. This proves (a) equivalent to (b). For (c) use the positive-length words above in each simple ideal, zero on every other summand. The last assertion follows by applying matrix units and subtracting the resulting projections.
+\end{proof}
+
+\begin{proposition}[One local field]\label{prop:rat}
+At every prime $\ell$ the following are equivalent:
+\[
+  \delta(C_\ell^0)=b,\qquad
+  H_{\Q_\ell}\subseteq L(C_\ell),\qquad C_\ell\text{ open in }\Gamma_\ell .
+\]
+They are also equivalent to $\dim L(C_\ell)=\dim L(\Gamma_\ell)$.
+\end{proposition}
+\begin{proof}
+The subgroup $C_\ell^0$ is Zariski dense in $L=L(C_\ell)$. If $H_{\Q_\ell}\subseteq L$, the linear span of the conjugation action contains its differential on $\fh$, by density and linearity. Apply Lemma~\ref{lem:sep}. Conversely, the Lie algebra of $L$ lies in $\fn$ and is $C_\ell^0$-stable. If a simple ideal is missing in the decomposition given by the lemma, $\Lie L$ centralizes that ideal. The connected group $L$ then acts trivially on it, impossible for a full block of size greater than one. Thus $\Lie L$ contains $\fh$ and $L$ contains $H_{\Q_\ell}$, by smoothness of intersections in characteristic zero.
+
+Put $\mathfrak c=\Lie_{\rm an} C_\ell^0$. Its stabilizer contains $L$ by density. The conjugation action on $\Lie L/\mathfrak c$ has zero differential on the compact analytic group $C_\ell^0$ and therefore finite image. The Zariski closure of that image is connected, hence trivial. Differentiating on $L$ gives $[\Lie L,\Lie L]\subseteq\mathfrak c$. Under the inclusion just proved this contains $\fh$ by perfectness. Thus $C_\ell$ contains an open subgroup of $K_\ell=H(\Q_\ell)\cap\GL(V_{\Z_\ell})$ by local exponential coordinates.
+
+The group $\Delta C$ has finite index in $\Gamma$. Indeed $\Delta$ is normal, and if $k'$ is the relative algebraic closure of $k$ in $k(s)$, then $[k':k]<\infty$ and the image of $G_{k(s)}$ in $G_k$ is $G_{k'}$. The group $\Delta^0$ obtained by closing $\Delta_{\rm top}\cap H(\Q)$ has finite index in $\Delta$ and lies in $\prod_\ell K_\ell$. Hence $C_\ell\cap\Delta_\ell$ is open in $\Delta_\ell$, proving local openness. This implies equality of connected algebraic closures. Equality of dimensions already forces that equality by inclusion and connectedness, giving the required containment of $H_{\Q_\ell}$.
+\end{proof}
+
+
+\section{Arithmetic control of prime-to-\texorpdfstring{$\ell$}{ell} images}\label{sec:arith}
+
+We record why the ordinary residual image can replace its plus subgroup after a fixed base change. This step uses the arithmetic origin. A bounded subgroup of a linear group can act irreducibly on a simple Lie ideal while contributing no unipotents.
+
+\begin{lemma}[Choice of field]\label{lem:field}
+For the given sum over a finitely generated field $F$ of characteristic zero there is a finite extension giving connected algebraic closures at all primes and a direct product of the local images.
+\end{lemma}
+\begin{proof}
+Choose a prime $r$ and first kill the component group at $r$. For number fields the connectedness at every other prime follows by Serre's theorem \cite[Prop.~6.14]{LP}. Indeed the representations form a rational compatible system by smooth proper base change, the trace formula and purity at places of good reduction, applied separately in each degree. Semisimplification leaves the component group unchanged. The map of the algebraic closure to the closure acting on the graded of an invariant composition series is surjective with unipotent kernel, connected in characteristic zero.
+
+For the general case spread over a smooth geometrically connected model $T$ over the number field of constants, shrinking to have smooth proper families. The arithmetic fundamental group has the original image by normality. For any other $\ell$ there is a closed point preserving the joint image at $r,\ell$. In fact that compact image has an open normal subgroup the product of finitely generated pro-$r$ and pro-$\ell$ groups, by intersecting with deep congruence subgroups. The intersection splits as a product of its projections by taking powers with exponents tending to $1$ at one prime and $0$ at the other. The product of the two Frattini subgroups is open and normal in the joint image. Hilbert irreducibility applied to the corresponding finite connected cover gives a closed point surjecting on this finite quotient. Frattini's property and the same product argument give equality of the joint images. In dimension zero use the model itself. The number-field case now gives connectedness at $\ell$. This argument also preserves any one prescribed projection.
+
+Finally use Gajda--Petersen \cite[Thm.~1.1]{GP} over the field obtained. To see that joint sums are covered, take $m,q$ with $d_i+m\le q\le d_i+2m$ for every $i$ and set $a_i=q-d_i-m$. By K\"unneth the sum occurs as a direct summand of $H^q(Y)(m)$ for
+\[
+ Y=\coprod_i X_{i,s}\times(\mathbb P^1)^{a_i}\times\Gm^{m-a_i}
+\]
+over the field in question. Use the top nonzero degrees on the auxiliary factors. Independence passes to the projected representations and further finite extension preserves connectedness.
+\end{proof}
+
+\begin{lemma}[Prime-to-$\ell$ quotients]\label{lem:abelian}
+Suppose that over a fixed finitely generated field $F$ the cohomological image is a product $B=\prod B_\ell$. For all sufficiently large $\ell$, any $\bar B_\ell$-stable subquotient of $\End(V_{\bF_\ell})$ on which the image has order prime to $\ell$ has abelian image.
+\end{lemma}
+\begin{proof}
+Choose one such subquotient at each prime of any proposed infinite exceptional set. Call its image $P_\ell$. By Jordan's theorem there is an abelian normal subgroup $A_\ell$ of index at most a constant $J=J(n^2)$ independent of the choices. The prime-to-$\ell$ form follows also by lifting over a finite extension of the residue field, using Schur--Zassenhaus at each successive congruence level, and applying the characteristic-zero theorem. Put
+\[
+ M_\ell=Z\big(Z_{P_\ell}(A_\ell)\big),\qquad a=J!.
+\]
+Then $A_\ell\subset M_\ell$, $M_\ell$ is normal abelian and $P_\ell/M_\ell$ has order at most $J$.
+
+On a model $T$ as above fix a single closed point $t$, with number field $E$. Restrict the finite quotients to $G_E$. At every place above sufficiently large $\ell$ the varieties have good reduction and $E$ is unramified. Wild inertia acts trivially on the subquotient. Let $\tau$ denote the image in $P_\ell$ of a generator of tame inertia. We claim that $\tau^a$ and $\tau$ have the same eigenspace decomposition.
+
+By the tame inertia weight bound of Caruso as stated in \cite[Thms.~2.3.1, 2.3.3]{Hui}, the characters on the duals of the cohomology summands have exponents with digits between $0$ and $w=\max_i d_i$ in fundamental characters of a common level $m=n!$. One passes to a multiple of a level by repeating the digits. Finite-coefficient comparison gives the required reduction of our lattices for large $\ell$, since the integral Betti torsion in the relevant degrees involves only finitely many primes. On endomorphisms the digits can be taken in $[-w,w]$ by subtraction. This description passes to the subquotient by taking the multiset of inertia composition factors. Indeed a normal wild $\ell$-group acts trivially on simples, and a tensor filtration gives the pairwise products of the characters. For two of these exponents $u,v$,
+\[
+ |a(u-v)|\le 2aw\,\frac{\ell^m-1}{\ell-1}<\ell^m-1 .
+\]
+Thus equality of their $a$th powers on a tame generator already gives equality of the characters. The image of inertia has order prime to $\ell$, proving the claim.
+
+Since $\tau^a\in A_\ell$, every element centralizing $A_\ell$ commutes with $\tau^a$, hence with $\tau$. In particular $\tau$ centralizes $A_\ell$ and lies in $M_\ell$. Therefore the maps $G_E\to P_\ell/M_\ell$ are unramified above $\ell$. Away from $\ell$ they are unramified outside a fixed finite set by smooth proper base change. Hermite--Minkowski finiteness for a bounded degree and fixed ramification set makes their simultaneous image finite.
+
+The geometric fundamental group of $T$ is topologically finitely generated by complex comparison. Its simultaneous image in the same quotients is finite too, since there are finitely many homomorphisms to groups of order at most $J$ up to relabeling. Together with $G_E$ it accounts for a finite-index subgroup of the arithmetic fundamental group by the exact sequence over the constant field. Hence the simultaneous image of $G_F$ is finite. By the product assumption it is $\prod_\ell P_\ell/M_\ell$ on the chosen set. All but finitely many factors are trivial, proving the lemma.
+\end{proof}
+
+
+\section{Recovering integral geometric monodromy}
+
+For good $\ell$ set
+\[
+ D_\ell=\im\big(H^{\scov}(\Z_\ell)\to K_\ell=H(\Z_\ell)\big).
+\]
+We first describe the finite field and lifting arguments. These arguments are uniform in the subgroup being tested.
+
+\begin{lemma}\label{lem:strong}
+For all sufficiently large $\ell$ the following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $D_\ell$ is perfect, contains the first congruence kernel of $K_\ell$ and has bounded index in $K_\ell$, independently of $\ell$.
+\item $\bar D_\ell$ is generated by unipotents. Their matrix logarithms span $\fh_{\F_\ell}$.
+\item If a closed subgroup $P\subseteq N(\Z_\ell)$ satisfies $\bar P\supseteq\bar D_\ell$, then $P\supseteq D_\ell$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The assertion is immediate for $H=1$. Otherwise perfectness follows from \cite[Thm.~3.4]{HL} on the simply connected group. The isogeny is finite \'etale, so it lifts points congruent to the identity with a prescribed identity lift modulo $\ell$. The residual index is bounded by the order of the central kernel, by the connecting map to $H^1$ of that kernel over a finite field with procyclic Galois group. Reduction of both groups is surjective by smoothness. This proves (a). Generation follows from unipotent generation of the simply connected semisimple group over a finite field \cite{Cass}.
+
+Here and below $\log$ and $\exp$ on unipotents and nilpotents are the truncated matrix polynomials. For $u$ unipotent in the reduction of a fixed model group, the curve $\exp(t\log u)$ lies in that group over $\F_\ell$ for large $\ell$. It takes the values $u^j$ at $j\in\F_\ell$, and the fixed defining equations, evaluated also using $\exp(-t\log u)$ for inverse entries, have degree bounded independently of $\ell$. Hence the derivative $\log u$ lies in its Lie algebra.
+
+Let $U_D$ be the span of the logarithms for $\bar D_\ell$. It lies in $\fh_{\F_\ell}$ and is $\bar D_\ell$-stable. We spell out the density argument used for this subspace. By (a) and Lang--Weil, $\#\bar D_\ell\gg\ell^{\dim H}$. Any polynomial of fixed bounded degree in matrix and inverse entries vanishing there vanishes on $H_{\bF_\ell}$ for large $\ell$. Otherwise the zero set on this connected smooth group has dimension at most $\dim H-1$ and bounded degree by B\'ezout, hence has $O(\ell^{\dim H-1})$ rational points by the affine degree bound. This works for varying coefficients over $\bF_\ell$, by taking base-field coordinates of coefficients if necessary. The bounds are uniform since the group model is fixed.
+
+Apply this to the equations for stabilizing $U_D$. They are linear in the entries of the conjugation representation. Thus $U_D$ is an ideal after base change, hence the sum of some of the simple ideals. If any ideal is omitted, $U_D$ centralizes it. Every unipotent generator, being the exponential of its logarithm, then centralizes it. Apply the same density argument to pointwise fixation of that ideal. It would be fixed by $H$ and thus centralized by $\fh$, a contradiction. This proves (b).
+
+For (c) denote by $H_j,Z_j,N_j$ the corresponding level $\ell^j$ congruence kernels. Multiplication induces $H_1\times Z_1\simeq N_1$. Indeed $H,Z$ commute, and its differential at the identity is the isomorphism $\fh\oplus\fz\to\fn$ over $\Z_\ell$. Smoothness and successive lifting give a unique pair in the two identity neighborhoods. Also $D_\ell\cap Z_1=1$ since this intersection lies in $H_1\cap Z_1$. A lift of any member of $\bar D_\ell$ differs from a lift in $D_\ell$ by an element of $N_1$. By (a) the preimage in $N(\Z_\ell)$ of $\bar D_\ell$ is therefore $D_\ell\times Z_1$.
+
+Project $P\cap(D_\ell\times Z_1)$ onto $D_\ell$. Its compact image $Q$ reduces onto $\bar D_\ell$. For any unipotent $u$ there and any lift $\tilde u$ in $Q$,
+\[
+ \tilde u^\ell\equiv 1+\ell\log u\pmod{\ell^2}.
+\]
+Indeed $(\tilde u-1)^n$ is divisible by $\ell$, the last binomial term vanishes modulo $\ell^2$ for $\ell\ge 2n$, and $\binom{\ell}{j}/\ell\equiv(-1)^{j-1}/j\bmod\ell$ for $1\le j<\ell$. By (b), $Q\cap H_1$ fills $H_1/H_2=\fh_{\F_\ell}$. Taking $\ell$th powers repeats this on every $H_j/H_{j+1}$ for odd $\ell$. Closedness gives $H_1\subseteq Q$, and $Q=D_\ell$.
+
+Finally, if $P\cap(D_\ell\times Z_j)$ projects onto $D_\ell$, commutators in this subgroup project onto a generating set of $D_\ell$ by perfectness and lie in $D_\ell\times Z_{2j}$. Induction and compactness give $D_\ell\times\{1\}\subseteq P$. This last step prevents a hidden dependence on the centralizer.
+\end{proof}
+
+\begin{proposition}[Residual comparison]\label{prop:res}
+Use a field and product $B$ as in Theorem~\ref{th:criterion}\textup{(iii)}. For every sufficiently large $\ell$,
+\[
+ \delta(\bar B_\ell)=b
+ \quad\Longleftrightarrow\quad D_\ell\subseteq B_\ell
+ \quad\Longleftrightarrow\quad \delta(\bar C_\ell^+)=b .
+\]
+\end{proposition}
+\begin{proof}
+The two plus subgroups $\bar B_\ell^+$ and $\bar C_\ell^+$ coincide for large $\ell$. The residual index is bounded by $[C:B]$, so the action on the cosets kills all $\ell$-elements for larger $\ell$. Put $R=\bar B_\ell$ and let $U$ be the $\F_\ell$-span in $\fn_{\F_\ell}$ of $\log u$ for its unipotent elements, using the curve argument for $N$. It is $R$-stable.
+
+Suppose the rank test holds for $R$ or $R^+$. By Lemma~\ref{lem:sep}, $U_{\bF_\ell}$ contains entire simple ideals and a subspace of $\fz_{\bF_\ell}$. Any missing ideal is centralized by $U$, hence fixed pointwise by $R^+$. This is impossible in the plus test. In the full test the action of $R$ on the ideal has order prime to $\ell$ because $R^+$ contains a Sylow $\ell$-subgroup. It is abelian by Lemma~\ref{lem:abelian}. Its linear span cannot contain the full noncommutative matrix algebra on that ideal, again impossible. Thus $\fh_{\F_\ell}\subseteq U$.
+
+Nori's theorems A and B, in the form \cite[Thms.~3.6--3.7]{FL} for $\GL_n$, identify $U$ with the Lie algebra of the exponentially generated envelope of $R$. Every nilpotent in $U$ exponentiates into this envelope, whose group of rational points has plus subgroup $R^+$. In particular every unipotent in $\bar D_\ell$ belongs to $R^+$ since its logarithm lies in $\fh_{\F_\ell}$. Lemma~\ref{lem:strong} gives $D_\ell\subseteq B_\ell$.
+
+Conversely, if $D_\ell\subseteq B_\ell$, both residual groups being tested contain $\bar D_\ell$. For each of its unipotents the linear span of the action on $\fn$ contains the derivative of conjugation by $\exp(t\log u)$, by interpolation in degree at most $2(n-1)<\ell$. By Lemma~\ref{lem:strong}(b) this gives $\ad\fh$ on $\fn$. Lemma~\ref{lem:sep} proves both equalities.
+\end{proof}
+
+
+\section{The joint image}
+
+\begin{proof}[Proof of Theorem~\ref{th:criterion}]
+Choose $B$ by Lemma~\ref{lem:field}. The rational tests agree because $L(B_\ell)=L(C_\ell)$ and linear spans are unchanged on passing to Zariski closures. The residual tests agree by Proposition~\ref{prop:res}.
+
+If $C$ is open, so is $B$. The rational tests follow from Proposition~\ref{prop:rat}. The inverse image of $B$ in $\Delta_{\rm top}\cap H(\Q)$ has finite index, hence is Zariski dense in $H$. Call this group $\Lambda$. The span of its conjugation operators on $\fn$ over $\Q$ contains $\ad\fh$, by taking the differential inside the linear span. Express a basis of these operators as rational linear combinations of finitely many members of $\Ad(\Lambda)|_{\fn}$. Clear denominators and reduce outside a finite set of primes. Lemma~\ref{lem:sep} gives $\delta(\bar B_\ell)=b$. This argument uses one common set of rational loops.
+
+Conversely, by Propositions~\ref{prop:rat} and~\ref{prop:res}, the indices $[K_\ell:K_\ell\cap B_\ell]$ are finite at every prime and bounded uniformly by Lemma~\ref{lem:strong}. Consider the actions of $\Delta^0$ on the corresponding left coset spaces via projection. This topologically finitely generated group admits only finitely many continuous actions on sets of bounded cardinality up to relabeling. The intersection of all the kernels is open in $\Delta^0$. Its projections lie in $B_\ell$ at every prime, so it lies in $B$ by the product property. It follows that $\Delta\cap C$ is open in $\Delta$. Since $\Delta C$ has finite index in $\Gamma$ and $C$ is closed, this proves the theorem.
+\end{proof}
+
+\begin{remark}
+The last argument also applies to \emph{any} product $B=\prod B_\ell\subseteq C$ of cohomological origin as in Lemma~\ref{lem:abelian}, with connected local closures, provided all projections normalize $H$ and the tests in \textup{(iii)} hold. For the rational step the Lie algebra argument gives openness of $B_\ell\cap K_\ell$ in $K_\ell$. For the residual step one uses only the direction from $\delta(\bar B_\ell)=b$ to $D_\ell\subseteq B_\ell$. No assertion that this auxiliary $B$ has finite index in $C$ is needed.
+\end{remark}
+
+\section{The remaining one-prime implication}\label{sec:transfer}
+
+Here is an equivalent integral version for a fixed $B$ from Lemma~\ref{lem:field}. Let $M=\fn\cap\End(V)$, a saturated lattice. The local actions on it are integral at every prime because they preserve both $\fn_{\Q_\ell}$ and $\End(V_{\Z_\ell})$. Put
+\[
+ T=\{\ad x|_M:x\in\fh\cap\End(V)\}\subseteq\End(M),\qquad
+ \mathcal A_B=\overline{\mathrm{span}_{\zhat}\{\Ad(g)|_{M\otimes\zhat}:g\in B\}} .
+\]
+This closed span is the product of its local spans, by the coefficient idempotents and closedness.
+\begin{corollary}[Uniform denominator]\label{cor:den}
+For a fixed $B$ as in Theorem~\ref{th:criterion}\textup{(iii)},
+\[
+ C\text{ open in }\Gamma
+ \quad\Longleftrightarrow\quad
+ d\,(T\otimes\zhat)\ \subseteq\ \mathcal A_B
+ \quad\text{for some integer }d\ge1 .
+\]
+\end{corollary}
+\begin{proof}
+The inclusion gives the rational tests by scalar extension and the residual tests away from finitely many primes by reduction and Lemma~\ref{lem:sep}. Conversely the rational loop witnesses in the proof of Theorem~\ref{th:criterion} express a $\Z$-basis of $T$ over $\Q$ in the simultaneous span. One common denominator works at all primes.
+\end{proof}
+
+In particular mere equality of ranks after rationalization at the different primes does not by itself prove the denominator assertion. A family of local lattices $\ell\Z_\ell\subseteq\Z_\ell$ illustrates the issue even in rank one. The following conditional deduction isolates one sufficient arithmetic input over a number field.
+
+Fix $r$ with $C_r$ open in $\Gamma_r$. As in Lemma~\ref{lem:field}, specialize a spread of the fiber at $s$ to a number-field point preserving $C_r$, using one complex path to identify the Betti lattices. After a finite extension of this number field take a product image $B^*=\prod B^*_\ell\subseteq C$ with connected local closures. In particular $L(B^*_r)=L(C_r)$. Write $P=\End(V)$ and form the tuple $e$ of all $n^2$ matrix units in $P^{\oplus n^2}$ for a fixed basis. Identify the tuple space with $\End(P)$ by taking columns, so that $\Ad(g)e$ is the matrix of conjugation by $g$.
+
+\paragraph{Additional orbit hypothesis at this point.}
+There are a rational subspace $W\subseteq\End(P_\Q)$ and an integer $d>0$ such that, with $W_\Z=W\cap\End(P)$,
+\begin{equation}\label{eq:orbit}
+ d(W_\Z\otimes\zhat)\ \subseteq\
+ \overline{\mathrm{span}_{\zhat}\{\Ad(g)e:g\in B^*\}}\
+ \subseteq W_\Z\otimes\zhat .
+\end{equation}
+This is a single instance of the integral orbit assertion in \cite{Orbit}, in a specified Betti marking. The full tuple matters because it uses the same coefficients in every column.
+
+\begin{corollary}[Conditional one-prime implication]\label{cor:orbit}
+Under \eqref{eq:orbit} at the indicated number-field specialization, $C$ is open in $\Gamma$.
+\end{corollary}
+\begin{proof}
+At $r$ the right inclusion puts the action of $L(B^*_r)$ on $P_{\Q_r}$ in the linear space $W_{\Q_r}$ by Zariski density. This group contains $H_{\Q_r}$ by Proposition~\ref{prop:rat}. Taking derivatives puts $\ad\fh_{\Q_r}$, now acting on $P$, inside $W_{\Q_r}$. The corresponding inclusion over $\Q$ follows by faithful scalar extension, since both spaces are rational. Thus for $x\in\fh\cap\End(V)$ the operator $\ad x$ on $P$ belongs to $W_\Z$. The left inclusion gives $d\ad x$ in the simultaneous span. Restrict the resulting operators to $M$. This gives the inclusion in Corollary~\ref{cor:den} for $B^*$, hence the two tests in \textup{(iii)} for this group. Apply the remark following the proof of Theorem~\ref{th:criterion}.
+\end{proof}
+
+The theorem and Corollary~\ref{cor:den} use no orbit assumption. Corollary~\ref{cor:orbit} requires the two inclusions at the chosen point after the field extension. The cited archive defines the relevant predicate, and its applicability to the actual integral realizations is a separate input. A bound for the orbit at the prime $2$ alone would not suffice. We do not claim an independent verification of that input or an unconditional solution of the one-prime prediction.
+
+
+\section{Using only the full endomorphism representation}\label{sec:whole}
+
+There is a second way to use the criterion that avoids any compatibility assertion about the Frobenius traces on $\fh$ or $\fz$ separately. Put $P=\End(V)$ with the conjugation action as above.
+
+\begin{lemma}[Passing equality to subquotients]\label{lem:subquot}
+Let $B\subseteq A$ act on a finite-dimensional vector space $P$ in characteristic zero or characteristic greater than $\dim P$. If $r_B(P)=r_A(P)$, then $r_B(W)=r_A(W)$ for every $A$-subquotient $W$ of $P$.
+\end{lemma}
+\begin{proof}
+Over the algebraic closure let $R\subseteq S$ be their image algebras on $P$. The ideal $R\cap\Jac S$ is nilpotent and is contained in $\Jac R$. By the trace calculation of Lemma~\ref{lem:sep},
+\[
+ r_B(P)=\dim R/\Jac R
+ \le \dim R/(R\cap\Jac S)\le\dim S/\Jac S=r_A(P).
+\]
+Equality gives $R+\Jac S=S$. The map to the image on $W$ sends $\Jac S$ onto the radical of that image. Thus the image of $R$ there surjects onto its semisimple quotient with nilpotent kernel, which gives the claimed equality.
+\end{proof}
+
+Choose once and for all an open subgroup $\Gamma'\subseteq\Gamma$ with connected local closures and product image by applying Lemma~\ref{lem:field} to the generic point. The image at that point is $\Gamma$ by normality. Restrict at $s$ to land inside $\Gamma'$ and take a further fixed extension giving $B$ as in Theorem~\ref{th:criterion}. Thus $B\subseteq\Gamma'$.
+
+\begin{theorem}[Full endomorphism test]\label{th:full}
+Openness of $C$ in $\Gamma$ is equivalent to the two comparisons
+\[
+ \begin{aligned}
+ r_{B_\ell}(P)&=r_{\Gamma'_\ell}(P) &&\text{for every }\ell,\\
+ r_{\bar B_\ell}(P)&=r_{\overline{\Gamma'_\ell}}(P) &&\text{for all sufficiently large }\ell .
+ \end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+If $C$ is open, then $B$ has finite index in $\Gamma'$. Connectedness gives equality of the rational spans locally. Since $\Gamma'$ is a product, its open subgroup $B$ projects onto each entire factor outside a finite set. Conversely the two spaces $\fn,\fz$ are invariant under the larger groups, also after reduction for large primes. Apply Lemma~\ref{lem:subquot} to both. The two rank differences for the larger groups are $b$ by the rational loops argument of Theorem~\ref{th:criterion}, applied to the open subgroup $\Gamma'$. The same is true for $B$, giving the result.
+\end{proof}
+
+\paragraph{A number-field input sufficient for the prediction.}
+For every finite direct sum of smooth proper cohomology over a number field with connected local closures, suppose that the rational trace rank of its full endomorphism representation is independent of the prime, and that the residual trace rank equals this number at all sufficiently large primes. Call these two clauses (R) and (I). Here one always takes the actual integral lattice modulo torsion. No bound uniform in the number field or the variety is required.
+
+\begin{corollary}\label{cor:rank}
+Under (R) and (I), openness at one prime implies adelic openness in Theorem~\ref{th:criterion}. It suffices to have (I) for a single fixed number-field specialization of the system giving $B$.
+\end{corollary}
+\begin{proof}
+Let $r$ be the given prime. The groups $\Gamma'_r$ and $B_r$ have the same connected algebraic closure, so their rational ranks on $P$ agree, say with value $a$. Apply the two-prime Hilbert argument of Lemma~\ref{lem:field} to each of the two systems over finitely generated fields, preserving $r,\ell$. At each resulting number-field point connectedness at $r$ gives connectedness everywhere. Clause (R) implies both rational ranks at $\ell$ are $a$. The points in this part may depend on $\ell$.
+
+Now fix just one number-field specialization of the system giving $B$ preserving $B_r$. Its joint image is contained in $B$ in a common marking. By (R) and (I) its residual ranks are $a$ for every sufficiently large $\ell$. At those primes
+\[
+ a\le r_{\bar B_\ell}(P)
+ \le r_{\overline{\Gamma'_\ell}}(P)
+ \le r_{\Gamma'_\ell}(P)=a.
+\]
+The first two inequalities restrict the rows and columns of trace tables. The last follows by reducing integral minors. Theorem~\ref{th:full} applies.
+\end{proof}
+
+The rational clause here includes the small primes. A cofinite comparison to the maximum of the rational ranks by itself does not supply (R). The two transfers can be sought for one compatible representation, since the Frobenius trace on $P$ is the product of the traces of a matrix and its inverse. Scalar twists multiply the rows and columns of the trace table by units and preserve its ranks. This route has no orbit hypothesis.
+
+\begin{thebibliography}{12}\small\raggedright
+\bibitem{CK} A. Cadoret and A. Kret. \href{https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf}{Galois-generic points on Shimura varieties}, \S3.3.2.1.
+\bibitem{Del} P. Deligne. \href{https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf\#page=45}{Th\'eorie de Hodge II}, Corollary 4.2.9(a).
+\bibitem{LP} M. Larsen and R. Pink. \href{https://people.math.ethz.ch/~pink/ftp/LP2.pdf}{On $\ell$-independence of algebraic monodromy groups in compatible systems of representations}, Proposition 6.14 (Serre).
+\bibitem{GP} W. Gajda and S. Petersen. \href{https://arxiv.org/abs/1103.2893}{Independence of $\ell$-adic Galois representations over function fields}, Theorem 1.1.
+\bibitem{Hui} C.-Y. Hui. \href{https://arxiv.org/abs/1305.2001}{$\ell$-independence for compatible systems of (mod $\ell$) representations}, \S2.3, including the theorem of X. Caruso.
+\bibitem{HL} C.-Y. Hui and M. Larsen. \href{https://arxiv.org/abs/1312.3812}{Adelic openness without the Mumford--Tate conjecture}, Theorem 3.4.
+\bibitem{Cass} B. Casselman. \href{https://personal.math.ubc.ca/~cass/research/pdf/SU3.pdf}{Generation of quasi-split groups by unipotents}.
+\bibitem{FL} T. Finis and E. Lapid. \href{https://ems.press/content/serial-article-files/32289\#page=20}{An approximation principle for congruence subgroups}, Theorems 3.6 and 3.7, quoting M. V. Nori, \emph{On subgroups of $\mathrm{GL}_n(\F_p)$}, Theorems A and B.
+\bibitem{Orbit} OpenAI, \emph{Mathematics archive}, revision \texttt{d8a83e95f278}. See
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/OrbitDefs.lean\#L23-L40}{\texttt{OrbitCert}, \texttt{OrbitIso}} and
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/EtGeo.lean\#L41-L51}{\texttt{EtOrbit.orbitIso}}. Only Corollary~\ref{cor:orbit} uses a hypothesis from this source.
+\end{thebibliography}
+\end{document}

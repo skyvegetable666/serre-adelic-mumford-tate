@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,enumitem,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18324C}
+\definecolor{sea}{HTML}{016C69}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Research draft},pdftitle={Trace ranks at all primes from two-axis arithmetic cohomology}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Trace ranks at all primes}
+\fancyhead[R]{\small\color{sea}Conditional on SAC I and II}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=4pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A_f}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\GQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\gsharp}{G^\sharp}
+\newcommand{\ksharp}{K^\sharp}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\zhat}{\widehat{\Z}}
+\newcommand{\barq}{\overline{\Q}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\bF}{\overline{\F}}
+\newcommand{\alg}[1]{\overline{#1}^{\,\Zar,\circ}}
+\newcommand{\Afinite}{\mathbb A_f}
+
+\newcommand{\Tr}{\mathrm{tr}}
+\newcommand{\rk}{\mathrm{rank}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\cI}{\mathrm{im}}
+\newcommand{\coker}{\mathrm{coker}}
+\newcommand{\End}{\mathrm{End}}
+
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{sea} CONDITIONAL RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\par
+\vspace{10pt}
+{\LARGE\bfseries\color{navy} Trace ranks at all primes from\\[3pt] two-axis arithmetic cohomology\par}
+\vspace{6pt}
+{\large Prime powers and the one-prime specialization question}
+\end{center}
+\begin{abstract}
+We give a deduction of the one-prime prediction for adelic Galois genericity from specified results in synthetic arithmetic cohomology (SAC I and II). The arithmetic step compares the rank of a translation table in one local field to its factorization modulo growing prime powers. The target prime can stay fixed. This gives characteristic-zero comparison even at exceptional small primes, in addition to cofinite residual comparison. For a smooth proper family the application only needs the full endomorphism system. We also reduce the absolute adelic problem to one rational Mumford--Tate comparison and marked tensors at a number-field point. All uses of SAC are conditional.
+\end{abstract}
+
+\section{Statements}
+
+Let $F$ be a number field with absolute Galois group $G_F$. For each rational prime $p$ let $T_p:G_F\to\GL_n(\Z_p)$ be continuous and unramified away from a fixed finite set of rational primes $S$ and $p$. Suppose that at each place $v$ of $F$ over a rational prime outside $S\cup\{p\}$,
+\[
+ \Tr T_p(\Frob_v^j)=c(v,j)\in\Z,\qquad
+ |c(v,j)|\le C(Nv)^{Cj}\qquad(j\ge1),
+\]
+with common integers independent of $p$. Frobenius is arithmetic. There is no assumption on common traces of arbitrary products of Galois elements. Write
+\[
+ M_p=\big(\Tr T_p(g^{-1}h)\big)_{h,g\in G_F},
+ \qquad r_p=\rk_{\Q_p} M_p,\qquad r=\max_p r_p .
+\]
+This is the translation rank of \cite{VII}. Ranks of infinite tables are suprema on finite submatrices. They are bounded by $n^2$ by expanding the matrix trace. For $m=p^a$ the reduced table factors through a finite group. Let $d_m$ be the least inner dimension of a matrix factorization over $\Z/m$ of this finite table, allowing dimension zero. Passing to a larger finite quotient simply duplicates rows and columns and leaves $d_m$ unchanged.
+
+\begin{theorem}[Prime-power transfer]\label{thm:transfer}
+Assume the SAC inputs of Section~\ref{sec:sac}. For every sufficiently large prime power $m=p^a$, including powers of any fixed prime, $d_m=r$. Consequently
+\[
+ r_p=r\quad\text{for every }p,\qquad
+ \rk_{\F_p}\overline M_p=r\quad\text{for every sufficiently large }p .
+\]
+\end{theorem}
+
+Indeed $d_{p^a}\le r_p$. Choose lifts of the finite rows and columns to $G_F$, form their integral trace matrix over $\Z_p$, and use Smith normal form there to factor it through a free module of rank at most $r_p$ before reduction. For $a=1$ the factorization rank is ordinary rank. Thus it suffices to prove the lower bound on $d_m$. It is essential here that $m$ can grow while $p$ remains fixed.
+
+\begin{corollary}[Cadoret--Kret specialization, conditional]\label{cor:ck}
+Assume the same inputs. For a finite sum of cohomology groups of smooth proper families over a smooth geometrically connected separated variety over a finitely generated field of characteristic zero, let $\Gamma$ be the joint arithmetic image and $C$ the image at any scheme point. Then
+\[
+ (\exists p,\ C_p\text{ open in }\Gamma_p)
+ \quad\Longleftrightarrow\quad C\text{ open in }\Gamma
+ \quad\Longleftrightarrow\quad
+ (\forall p,\ C_p\text{ open in }\Gamma_p).
+\]
+\end{corollary}
+
+This includes the smooth projective setting of \cite[\S3.3.2.1]{CK}. Section~\ref{sec:app} gives the deduction using \cite{Adj}. The present proof develops the earlier residual argument \cite{Old} for exact compatible traces. We do not need a short sampling window, a per-prime estimate for mismatches or general transfer of algebraic equations. The new issue for this application is comparison at \emph{every} characteristic-zero prime.
+
+\section{Inputs and conventions}\label{sec:sac}
+
+We use the following results from \cite{I,II} with their simultaneous choice of scalar sections over all levels and moduli. The line references in the source list refer to one fixed revision. These are external inputs to this proof. In particular we do not deduce their validity from computer tests.
+
+\paragraph{Slots.}
+Use two axes with finite totally imaginary Galois levels $K/\Q$. At a modulus $m>1$ write $R(D)$ for the scalar complex at a divisor $D$. Normalize lengths by
+\[
+ |X|_m=b_0^2\,\ell_{\rm raw}(X)/\log m ,
+\]
+where $b_0$ is the reference width of the scalar model. This is an additive nonnegative length. By \cite{I,II} a positive rectangle of widths $(x,y)$ has cohomology in degree zero of length $xy$. The coefficient system is exact on these sections. In particular on them the kernel of multiplication by $q^j$ at $m=q^k$ has normalized length $\min(j/k,1)xy$, by the kernel of the corresponding map of cyclic coefficient groups.
+
+A smooth compact nonnegative seam $P(t,g)$, $g\in G=\Gal(K/\Q)$, has masses
+\[
+ \mu P=\int P(t,g)\,dt\,dg,\qquad
+ \nu P=\int e^tP(t,g)\,dt\,dg
+\]
+with probability measure on $G$. Subtracting it reduces the two widths by these amounts. A pin on one axis is a nonnegative duration on a place cell, of mass duration times the local degree divided by $[K:\Q]$. An increase by a pin adds its mass to that width.
+
+Use the iterated restriction cone $K_{P,Q}R(T)$ with outer terms
+\[
+ R(T-P-Q)\ \longrightarrow\ R(T-P)\oplus R(T-Q)\
+ \longrightarrow\ R(T)
+\]
+in outer degrees $-2,-1,0$. By the frame rules of \cite{I}, a single cut has cohomology in $[0,1]$. A pair of disjoint compact seams, or a seam and an incident unary cut, has cohomology only in degree zero. Disjoint unary cuts on the same axis have acyclic double slot. We write
+\[
+ C_{P,Q}(T)=H^0 K_{P,Q}R(T).
+\]
+In particular $H^0R(T-P)$ embeds in $H^0R(T)$. For the indicated pairs the two subobjects for $P,Q$ intersect in the subobject for $P+Q$. Indeed the single-slot bound gives injectivity for sections, and the double-slot bound gives injectivity from the single slot at $T-Q$ to that at $T$. Intersecting with the sections at $T-Q$ proves the assertion. We use this also for successive disjoint pieces.
+
+\paragraph{Guards.}
+For two disjoint seams an increase on the second axis that meets the local costs in \cite[Definition~6.3]{I} kills the map from their double slot at every twist. At a finite unramified place $w\mid l$ a positive cost requires a pair of labels related by
+\[
+ (t,g)\longmapsto(t+j\log l,\ g\phi_w^j),
+\]
+where $\phi_w$ is arithmetic Frobenius in $G$. At a ramified place the group condition is taken modulo inertia. At infinity the group labels must agree or differ on the right by complex conjugation at the place. Costs do not increase on decreasing a prescription or passing to a higher level. For the fixed-level profiles below the support in time is $O(\log X)$ and thicknesses and their first derivatives are polynomially bounded in $X$. The total guard mass can be taken polynomial in $X$ by the bounds of \cite{I}. We use no identification of a single local contribution with an object length.
+
+
+\paragraph{Euler characteristic and energy.}
+If $T$ has signed seam part $P$ and widths $x,y$, the normalized Euler characteristic is $xy-\EE(P)$ by the two-axis formula of \cite{I}. A nonnegative width excludes $H^2$ and a nonpositive width excludes $H^0$. For a zero width only $H^1$ can occur, of length $\EE(P)$. With $\pi$ unitary irreducible of $G$ and $\gamma$ ranging over the zero ordinates for $\pi$ with multiplicities, the energy and counting bound we use are
+\[
+ \begin{split}
+ \EE(P)&=\tfrac12\sum_{\pi,\gamma}
+ \left\|\int e^{t/2+i\gamma t} P(t,g)\pi(g)^{-1}\,dt\,dg\right\|_{\rm HS}^2,\\
+ \sum_\pi(\dim\pi)\#\{\gamma:|\gamma-z|\le1\}
+ &\ll \log|\disc K|+[K:\Q]\log(2+|z|).
+ \end{split}
+\]
+The implied constant in the count is absolute. This uniformity will be used on varying finite levels.
+
+\paragraph{Integral control.}
+At fixed level and fixed axes we use the perfect scalar frames, testing of amplitude and projective family rules of \cite{I}, together with the integral projectives, change of coefficients and rank tests of \cite{II}. On controlled families these give tame presentations by finite projective complexes in bounded degrees, including restrictions. The hypotheses are checked in Section~\ref{sec:matrix}. A complex concentrated in degree zero after \emph{every additive realization of the family category} can be replaced there by a projective in that degree. This follows from the split amplitude criterion of \cite{I}. Concentration merely on ordinary finite coefficients would not justify this replacement.
+
+For a tame family of integral arrows $A$ between controlled lattices at parameter $u\ge1$, SAC II's uniform loss under reduction gives a polynomial $P_0$ such that
+\[
+ 0\le r(A)\log m-\ell_{\rm raw}(\cI A_m)
+ \le P_0(u)r(A)+3e^{-u}\qquad(m>1),
+\]
+where $r(A)$ is the unscaled rational image rank. The normalized length $s$ of the source is independent of $m$ for an integral projective, by the idempotent rank formula. Since $b_0^2r(A)\le s$, for \emph{any} reference modulus $m_0$ this yields
+\begin{equation}\label{eq:loss}
+ |\ker A_m|_m\le|\ker A_{m_0}|_{m_0}
+             +\frac{P_0(u)s+3b_0^2 e^{-u}}{\log m}.
+\end{equation}
+Only the target modulus occurs in the error term.
+
+\section{A fixed reference and moving windows}
+
+Assume $r>0$ and fix a reference prime $q$ at which the maximum is attained. Take an invertible minor
+\[
+ B=(\Tr T_q(g_i^{-1}h_j))_{j,i=1}^r,\qquad
+ \beta=v_q(\det B),\quad k>4\beta,\quad m_0=q^k .
+\]
+Fix a finite Galois extension $K_0/\Q$ containing $F$ and the kernel field of the reduction of $T_q$ modulo $m_0$. Take a prime $s_0\ge5$ unramified there and adjoin $\mu_{s_0}$ to obtain $K$. Total ramification makes this cyclotomic field disjoint from $K_0$. Keep the old coordinates of $g_i,h_j$ and choose their new cyclotomic coordinates to be $1$ and a common $c\ne\pm1$, respectively. These lifts still fix $F$. Use the same letters for the resulting labels in $G=\Gal(K/\Q)$. The minor modulo $m_0$ is unchanged and each side has distinct labels, since $\beta<k$.
+
+Let $m=p^a$ grow through arbitrary prime powers and put $L=\log m$. Choose $X\asymp L^4$ and a fixed $\delta>0$ with $2\delta<\log 2$ so that
+\[
+ [e^{-\delta}X,e^\delta X]
+\]
+contains no positive power of a prime in $S\cup\{q,p\}\cup\mathrm{Ram}(K)$. Indeed in a fixed interval of log length $\log 2$ each such prime removes at most two points and their number is uniformly bounded even as $p$ varies. Choose a subinterval of fixed positive length in a largest gap. Put $H=\sqrt X$, $u=1+\log X$. For any rational prime $l$ with a power in this window denote the unique exponent by $a_l$. Let $\cW$ consist of all places $w$ of $K$ above these $l$.
+
+Take a smooth nonnegative function $\varphi$ compactly supported in $(0,\delta)$ of integral one. On a rectangle $D$ of widths $(1,H)$ put $V=H^0R(D)$. Use the seams
+\[
+ P_i(t,g)=|G|\mathbf1_{g=g_i}\varphi(t),\qquad
+ Q_j(t,g)=|G|\mathbf1_{g=h_j}He^{-t}\varphi(t-\log X).
+\]
+Then $\mu P_i=1$, $\nu P_i=O(1)$, $\nu Q_j=H$, $\mu Q_j=O(H/X)$. The balanced time profiles obtained by multiplying by $e^{t/2}$ are fixed smooth functions up to translation, since $H/\sqrt X=1$. In particular $\EE(P_i+Q_j)=O(1)$ by the fixed-level count and Fourier decay. Put $C_{ji}=C_{P_i,Q_j}$ and let $\pi_{ji}:V\to C_{ji}(D)$ be the canonical map.
+
+\begin{lemma}\label{lem:kernel}
+For every coefficient modulus $m'$,
+\[
+ |\ker\pi_{ji}|_{m'}\le H\mu Q_j+\EE(P_i+Q_j)=O(1).
+\]
+\end{lemma}
+\begin{proof}
+Abbreviate $P=P_i$, $Q=Q_j$. Increase the first width by $\mu Q$ with a unary pin to get $D'$. In $H^0R(D')$ the sections of $D'-P$ meet $V$ in the sections of $D-P$, which vanish by zero first width. Thus their length is at most $H\mu Q$. The sections of $D'-Q$ vanish by zero second width. Also $D'-P-Q$ has first width zero, so its $H^1$ has length $\EE(P+Q)$. The long exact sequence of the cone from $R(D'-P-Q)$ to $R(D'-P)\oplus R(D'-Q)$ bounds the length of its $H^0$ by the sum of these costs. Its image in $H^0R(D')$ is the kernel of restriction to the double slot at $D'$. Naturality and $V\hookrightarrow H^0R(D')$ prove the assertion.
+\end{proof}
+
+
+\section{Localization and refinement}\label{sec:refine}
+
+At infinity the auxiliary cyclotomic coordinate excludes contact by construction. At finite places the difference of times can only meet a positive power in the chosen window. Choose guards $A_w$ on the second axis, supported at the respective $w\in\cW$, of positive durations large enough for all $i,j$. Use the same total guard $A_*=\sum_w A_w$ for all pairs, and put $B_w=A_*-A_w$. Set
+\[
+ \alpha_{ji,w}: C_{ji}(D)\longrightarrow C_{ji}(D+B_w)
+\]
+to be the increase. For disjoint second-axis pin increments $U,W$, the Chinese remainder rule followed by the two seam slots gives a short exact sequence
+\begin{equation}\label{eq:crt}
+ 0\longrightarrow C(T)\longrightarrow C(T+U)\oplus C(T+W)
+ \longrightarrow C(T+U+W)\longrightarrow0
+\end{equation}
+for any of our disjoint seam pairs $C$. Indeed the iterated cone is acyclic, and the other terms have cohomology only in degree zero. Recursively divide the set of guards into two parts. Apply the first injection and then subdivide the guards still omitted in each branch. This gives joint injectivity of all the $\alpha_{ji,w}$ for a fixed pair. With a single guard the map is the identity. If no places occur then zero is a guard and $C_{ji}(D)=0$.
+
+Each image is killed by further increase by $A_w$. If there is no contact at $w$, already $B_w$ is a guard and the map is zero. In particular a nonzero image requires
+\begin{equation}\label{eq:label}
+                  g_i^{-1}h_j=\phi_w^{a_l}.
+\end{equation}
+The same conclusions hold for any subpieces of the two seams. On passing to a finite Galois level $K'\supset K$, use the pullbacks of the old pins, each now supported on all places over its old place. The old diagrams agree by the simultaneous sections and the level compatibility of the scalar frames in \cite{I,II}.
+
+\begin{lemma}[No loss on refinement]\label{lem:refine}
+Suppose $l$ below $w$ is unramified in $K'$. Split $P_i,Q_j$ according to all lifted labels $g,h$, keeping the old pointwise thicknesses. Denote the pieces by $P_{ig},Q_{jh}$. The map of restrictions is injective on the old image:
+\[
+ \cI\alpha_{ji,w}\ \hookrightarrow\
+ \bigoplus_{g,h}\cI\big(C_{P_{ig},Q_{jh}}(D)
+             \longrightarrow C_{P_{ig},Q_{jh}}(D+B_w)\big).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to split one side as $P=P_1+P_2$ by disjoint sets of labels and then iterate on both sides. At any twist there is a natural triangle
+\[
+ K_{P_1+P_2}R\longrightarrow K_{P_1}R\oplus K_{P_2}R
+ \longrightarrow K_{P_1,P_2}R\longrightarrow K_{P_1+P_2}R[1].
+\]
+The first arrow is diagonal at the top and uses the two increases at the lower corner. Its cone gives the double slot after canceling an identity summand. Apply $K_Q$ at $T=D+B_w$. In degree zero the kernel of restriction to the two pieces is an image of $H^{-1}K_QK_{P_1,P_2}R(T)$. The latter injects naturally into $C_{P_1,P_2}(T-Q)$ by concentration for the pair $P_1,P_2$.
+
+At every place above $w$ the two pieces on the same side cannot meet. Their time span is less than $\log 2$, so only equal times could meet, and inertia is trivial while the lifted labels differ. Choose a guard $U$ for $P_1,P_2$ supported away from \emph{all} places above $w$. The local costs there are zero. By naturality the increase by $U$ kills the restriction kernel just described. On the other hand increase by $A_w$ kills the old image at $T$. The two increments have disjoint support, so \eqref{eq:crt} at $T$ shows that the intersection of the kernel with the old image is zero. Restrictions commute with the increase by $B_w$, giving the stated target. The argument does not require concentration of a triple slot.
+\end{proof}
+
+\section{One controlled integral matrix}\label{sec:matrix}
+
+For $w\mid l$ let $v=w|_F$ and $f_v=[\kappa(v):\F_l]$. Define an integer
+\[
+ c_w=
+ \begin{cases}
+ c(v,a_l/f_v)& f_v\mid a_l,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+When \eqref{eq:label} holds, the right side fixes $F$ since both labels do. The decomposition group is unramified, and its subgroup fixing $F_v$ is generated by the $f_v$th power of Frobenius. Thus $f_v\mid a_l$ and $c_w\bmod q^k$ agrees with the corresponding entry $B_{ji}\bmod q^k$. This argument works without normality of $F/\Q$. At a fine pair over $w$ a possible contact requires the same Frobenius relation at some $w'\mid w$ in the higher level.
+
+Use one integral map, written on each realization as
+\begin{equation}\label{eq:matrix}
+ \cA(x,y)=
+ \left(
+ \big(\alpha_{ji,w}\pi_{ji}(y_{ji}-c_w x_i)\big)_{j,i,w},
+ \ \big(\textstyle\sum_i y_{ji}\big)_j
+ \right).
+\end{equation}
+Its source is $V^r\oplus V^{r^2}$, with normalized length $s=(r+r^2)H$. The first block of the target is the sum of the $C_{ji}(D+B_w)$, the second is $V^r$.
+
+\begin{lemma}[Family control]\label{lem:tame}
+The matrices in \eqref{eq:matrix} form a tame family at parameter $u=1+\log X$ on the fixed level $K$. In particular one polynomial in \eqref{eq:loss} works as the target prime power varies.
+\end{lemma}
+\begin{proof}
+Use fixed rational pin places to realize the rectangle widths. The number of labels on $K$ is constant. The absolute times on seam supports are $O(u)$, and for any fixed $b>1/2$ and derivative order $j$ the suprema of
+$e^{b|t|}|\partial_t^j(e^{t/2}P_i)|$ and the corresponding quantities for $Q_j$ are $\exp(O_j(u))$. The supports of opposite edges are separated. Allowances and disjoint null majorants with the required family bounds are obtained by the construction after Definition 11.2 of \cite{I}, using translations of size $O(u)$. All pin primes are $O(X)$ or fixed. The total guard mass is polynomial in $X$ by the guard bound, and the mass of a place cell at fixed level is at least $1/[K:\Q]$. Thus the durations, including those in every $B_w$, are $\exp(O(u))$. These are the controlled divisor conditions of \cite{II}.
+
+Index individual outputs by $(m,j,i,w)$ and use a diagram of fixed shape for each output, with one increase by $B_w$. In the finite \v{C}ech calculation choose two disjoint unary increases on each axis, of mass large enough for all corners of that diagram to be wide. Such masses can be taken $\exp(O(u))$ by the width and allowance bounds, using fixed fresh places. The number of axes and the lengths of the complexes are bounded. The scalar frame theorem gives the complexes and arrows in the category of projective families. After every additive realization the rectangle and the double slots have amplitude zero. The amplitude criterion in that category splits them to projectives. One can use a common source presentation for $V$ by taking the rectangle itself, which is wide, and the natural comparison with the \v{C}ech model. All these arguments involve a bounded number of arrows per individual output.
+
+Finally $\#\cW=O_K(X)$, and $|c_w|\le C(l^{a_l})^C=\exp(O(u))$. Stack the presentations with block diagonal idempotents. The dimensions are still $\exp(O(u))$ and the entries remain jointly tame by reindexing. Integer multiplication uses replication followed by signed summation, two block matrices with entries $0,\pm1$ and dimensions $\exp(O(u))$. The log ring rules now give the asserted tame arrow. There is no product of a growing number of restriction matrices in this construction. The recursion proving joint injectivity, and all the later fine-level arrows, are used only inside individual realizations.
+\end{proof}
+
+\begin{proposition}[Upper bound]\label{prop:up}
+For $m=p^a$ tending to infinity,
+\[
+                  |\ker\cA_m|_m\le(\beta/k+o(1))H .
+\]
+\end{proposition}
+\begin{proof}
+First work at $m_0=q^k$. The first block on the kernel enforces
+$\pi_{ji}(y_{ji}-B_{ji}x_i)=0$ for every pair by joint injectivity, since the factors with possibly nonzero image have $c_w=B_{ji}$ in the coefficient ring. By Lemma~\ref{lem:kernel} the tuple of differences has image of length $O(1)$. When these differences vanish, the second block is $Bx=0$ and $y$ is determined. The valuations of the Smith factors of $B$ sum to $\beta<k$. Exactness on rectangular sections therefore bounds the remaining kernel length by $\beta H/k$. Apply \eqref{eq:loss} and Lemma~\ref{lem:tame}. Here $u=O(1+\log L)$ and $L=\log m$, so $P_0(u)/\log m=o(1)$.
+\end{proof}
+
+\section{The lower bound at a prime power}
+
+We now work only at the target modulus $m=p^a$. Let $K'$ be the compositum of $K$ and the normal closure over $\Q$ of the kernel field of $T_p\bmod m$. Put $G'=\Gal(K'/\Q)$, $N=|G'|$. The field of the kernel is Galois over $F$, so there are at most $[F:\Q]$ conjugates. Since $\#\GL_n(\Z/m)\le m^{n^2}$ we have $\log N=O(L)$. The only possible ramified rational primes are in the fixed set $S\cup\mathrm{Ram}(K)$ and $\{p\}$. The local different exponent is at most $e_l-1+e_l v_l(e_l)$ at ramification index $e_l$, by differentiating an Eisenstein polynomial over the maximal unramified subextension. Its nonzero derivative terms have distinct valuations modulo $e_l$. Consequently
+\[
+ \frac{\log|\disc K'|}{N}
+ \le \sum_{l\ {\rm ramified}}(1+v_l(e_l))\log l=O(1+L).
+\]
+In particular all the primes in the window are unramified in $K'$. Here the window refers to the selected powers, with their base primes.
+
+Use the fine pieces of Lemma~\ref{lem:refine}. For a single piece $U$ put
+$Z(U)=H^0R(D-U)\subseteq V$ and $V(U)=V/Z(U)$. The maps
+\[
+ a_i:V\longrightarrow\bigoplus_{g\mapsto g_i}V(P_{ig}),\qquad
+ b_j:V\longrightarrow\bigoplus_{h\mapsto h_j}V(Q_{jh})
+\]
+are injective. Indeed the kernels intersect in the vanishing subobject for the entire seam by the intersection rule, and this vanishes by a zero width.
+
+\begin{lemma}[Total cost on one side]\label{lem:side}
+With $\epsilon_i=|\coker a_i|_m$ and $\eta_j=|\coker b_j|_m$,
+\[
+                   \epsilon_i,\eta_j=O(1+L)
+\]
+uniformly in the prime power.
+\end{lemma}
+\begin{proof}
+Each piece $U$ has $\mu U\le1$ and $\nu U\le H$. The two remaining widths are nonnegative, so $H^2R(D-U)=0$. The Euler formula gives
+\[
+ |V(U)|_m\le H-(1-\mu U)(H-\nu U)+\EE(U)
+           = H\mu U+(1-\mu U)\nu U+\EE(U).
+\]
+For a single label the squared Hilbert--Schmidt norm in the energy sum is
+$O((\dim\pi)N^{-2}(1+|\gamma|)^{-4})$. Indeed the balanced time profile has bounded transform with two integrations by parts, and the group integral is one unitary matrix times $1/N$. The thickness of the old piece involves $|G|$, fixed throughout. The uniform count and the discriminant bound give $\EE(U)=O((1+L)/N)$.
+
+On the $P$ side the sum of $H\mu U$ is $H$ and the sum of $\nu U$ is $O(1)$. On the $Q$ side the sum of $\nu U$ is $H$ and the sum of $H\mu U$ is $O(H^2/X)=O(1)$. Summing the energy costs and subtracting $|V|_m=H$ proves both assertions.
+\end{proof}
+
+\begin{proposition}[Lower bound]\label{prop:lo}
+If $d=d_m<r$, then
+\[
+ |\ker\cA_m|_m\ge (r-d)H-d\sum_i\epsilon_i-r\sum_j\eta_j .
+\]
+\end{proposition}
+\begin{proof}
+On $\Gal(K'/F)$ choose a factorization in the coefficient ring
+\[
+ \Tr T_p(g^{-1}h)\bmod m
+    =\sum_{\alpha=1}^d u_\alpha(h)v_\alpha(g).
+\]
+All lifted labels under consideration fix $F$. Work by taking kernels and images in the coefficient category. The following element notation denotes morphisms on successively restricted subobjects.
+
+Start with $x\in V^r$. For each $i,\alpha$ require a $z_{i\alpha}\in V$ satisfying simultaneously
+\[
+ z_{i\alpha}\equiv v_\alpha(g)x_i\pmod{Z(P_{ig})}
+                \qquad(g\mapsto g_i).
+\]
+This takes the kernel of $\mathrm{diag}(v_\alpha(g))a_i$ followed by projection to $\coker a_i$, with cost at most $\epsilon_i$. The lift $z_{i\alpha}$ is unique by injectivity of $a_i$ and is a morphism on that kernel. Require also $\sum_i z_{i\alpha}=0$ for each $\alpha$, costing at most $dH$ in total.
+
+Next for every $j,i$ require $y_{ji}\in V$ satisfying
+\[
+ y_{ji}\equiv\sum_\alpha u_\alpha(h) z_{i\alpha}
+               \pmod{Z(Q_{jh})}\qquad(h\mapsto h_j).
+\]
+This costs at most $\eta_j$ for each pair by the same cokernel construction. Uniqueness and the equations on the $z_{i\alpha}$ imply $\sum_i y_{ji}=0$ by injectivity of $b_j$. No splitting of a coefficient subobject and no division by a nonunit is used.
+
+For a fixed $w$ and a fine pair with a possible contact over $w$, the factorization coefficient is $c_w\bmod m$ by the Frobenius relation at $w'$. The two congruences give
+\[
+             y_{ji}-c_w x_i\in Z(P_{ig})+Z(Q_{jh}).
+\]
+Both summands map to zero in the fine double slot, by its cone definition. For pairs with no such contact the increase by $B_w$ kills the fine restriction anyway. Hence Lemma~\ref{lem:refine} gives the required equation in the old image at $w$. This holds for every $j,i,w$. The resulting map into the kernel of \eqref{eq:matrix} retains $x$ as its first coordinates and is monic. Subtracting the stated costs from $rH$ gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+If $d_m<r$ along any unbounded sequence of prime powers, Proposition~\ref{prop:lo} and Lemma~\ref{lem:side} give length at least $H-O(1+L)=(1-o(1))H$, since $H\asymp L^2$. This contradicts Proposition~\ref{prop:up}, since $\beta/k<1/4$. The Smith argument after the theorem proves the remaining claims.
+\end{proof}
+
+\section{Application to specialization}\label{sec:app}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ck}]
+We verify the two rank inputs (R) and (I) in Section 7 of \cite{Adj}. Over a number field let $V_p$ be the sum of torsion-free integral cohomology groups of smooth proper varieties of degrees $d_i$. Put $w=\max_i d_i$ and apply Theorem~\ref{thm:transfer} to
+\[
+                 T_p=\End(V_p)\otimes\Z_p(w).
+\]
+At a good place $v\nmid p$ let $\alpha$ run through the eigenvalues of geometric Frobenius, retaining the degree of each eigenvalue. The eigenvalues on $T_p$ of the $j$th power of arithmetic Frobenius are
+\[
+                   (Nv)^{wj}\,\alpha^{-j}\beta^j
+\]
+for the ordered pairs of these eigenvalues. The trace formula, purity and smooth proper base change give common integral characteristic polynomials in each degree. Since $\alpha\overline\alpha=(Nv)^{d_i}$ for degree $d_i$, these products are algebraic integers and their sum is rational, hence integral. The weights give the required polynomial bound. The Tate character multiplies rows and columns of a local trace table by units, so the ranks are the same as on untwisted endomorphisms, including after reduction. This proves (R) at every prime and (I) at sufficiently large primes for each fixed system.
+
+Corollary 13 of \cite{Adj} now gives the assertion. More explicitly, two-prime Hilbert specialization compares the rational ranks at the given prime and at any other prime, separately for the generic and specialized groups. One fixed number-field point preserving the specialized projection at the given prime bounds the residual ranks from below for all sufficiently large primes. Restriction of trace tables and reduction of minors then force equality of the full endomorphism ranks on the two groups. The adjoint criterion supplies joint openness. This proof uses neither a common rational equation ideal for the arithmetic groups nor a hypothesis on the Galois orbit of a tuple.
+\end{proof}
+
+
+\section{Serre's adelic conjecture and one rational comparison}\label{sec:serre}
+
+We give a further application that avoids an a priori uniform index theorem. The assumptions here are stronger than those in Corollary~\ref{cor:ck}. Let $k\subset\C$ be finitely generated and let $V$ be a finite direct sum of smooth projective cohomology over $k$ in this marking. Write $M$ for its Mumford--Tate group, $\mu$ for the Hodge cocharacter and $\Gamma$ for its adelic image. Choose a finite tuple of rational Hodge tensors with pointwise stabilizer $M$, using tensor reconstruction and Noetherianity. We make the following assumptions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At a single prime $r$ the connected algebraic closure of $\Gamma_r$ is $M_{\Q_r}$ in the specified marking.
+\item After killing the components at $r$, spread the system over a smooth geometrically connected model over a number field. At one closed point preserving the $r$-adic projection, require the following of the transported tuple. Its marked \'etale realizations are fixed by an open subgroup at each prime, possibly depending on the prime. Its Betti--de Rham values are algebraic, and at all sufficiently large primes and all embeddings they agree with the filtered local comparisons in hypothesis (II) of \cite{Cover}.
+\end{enumerate}
+The closed points preserving the given projection exist by the Hilbert argument of \cite[Lemma~4]{Adj}. The assertions about tensors at such a point are additional. When $k$ is a number field use the point itself after the indicated finite extension.
+
+\begin{theorem}[Conditional absolute image]\label{thm:absolute}
+Under the inputs of Theorem~\ref{thm:transfer} and assumptions \textup{(a)}, \textup{(b)}, the image after one finite extension is open in the integral image of the Hodge-maximal cover $M^\sharp\to M$ of \cite{Cover}. In particular, if all original algebraic monodromy groups are connected and the Hodge structure is Hodge-maximal, the original image is open in $M(\A)$ as in Serre's Conjecture 2.5 of \cite{CM}.
+\end{theorem}
+
+\begin{proof}
+The tuple is invariant under topological monodromy, by (a), after the finite restriction at $r$. Its entries stay Hodge along the spread by the fixed-part theorem applied in weight zero, separately on the weight summands. Thus the Hodge cocharacters lie in $M$ and stay in one $M(\C)$-conjugacy class. Indeed along a path their differentials vary continuously, with fixed weights on a faithful representation. Only finitely many cocharacters in a fixed maximal torus have these weights and the corresponding semisimple adjoint orbits are closed. This is the fixed-part argument of \cite[\S4]{Cover}.
+
+By Corollary~\ref{cor:ck} the chosen number-field image is open in the restricted generic image. After a further finite extension of the number field take its image $B=\prod B_p$ with connected local closures as in \cite[Lemma~4]{Adj}. It remains open in the original image. By (b), connectedness gives $B_p\subseteq M(\Q_p)$ for every $p$ since even the open subgroup fixing the tuple is Zariski dense in the same group. At $r$ we have equality of the algebraic closure with $M_{\Q_r}$.
+
+\paragraph{Rational images at the fiber.}
+For every fixed $j$ apply Theorem~\ref{thm:transfer} to
+$(\mathbf1\oplus V\oplus V^\vee)^{\otimes j}$ at the fiber, with a scalar Tate twist clearing the Frobenius denominators as in Section~\ref{sec:app}. The rank at $r$ is the dimension of the space of matrix coefficients on $M$, since $M$ is reductive in characteristic zero and the trace pairing on its image algebra is perfect. This dimension is unchanged by base change. At $p$ the trace rank is at most the dimension of the space of those coefficients restricted to the algebraic closure of $B_p$, itself at most the dimension on $M$. Equality of the ranks forces equality throughout. Any proper closed subgroup of $M_{\Q_p}$ inside $\GL(V_{\Q_p})$ is separated from $M_{\Q_p}$ by a polynomial in matrix and inverse entries, and one such tensor power contains all monomials up to that degree among its matrix coefficients. This proves Zariski density at every $p$.
+
+At a fixed $p$ the analytic Lie algebra contains $\Lie M^{\der}$ by the argument of \cite[Proposition~3]{Adj}. To see openness on $M^{\ab}$, use the fact that the induced torus representation is Hodge--Tate above $p$, since every algebraic representation of $M$ occurs as a direct summand of sums of mixed tensor constructions on $V$. By local algebraicity of Hodge--Tate characters \cite[Appendix B]{Conrad}, on sufficiently small local units the maps under reciprocity come from morphisms of restriction-of-scalars tori. This can be checked on a basis of characters over a splitting field and descended by uniqueness. The product of these local maps has algebraic image a subtorus. Modulo it the abelian Galois image is finite. Indeed inertia above $p$ then has finite image, inertia away from $p$ is trivial outside a finite set and has finite abelian image at the remaining places by local reciprocity, and the everywhere unramified abelian quotient is finite by class field theory. Density forces the subtorus to be all of $M^{\ab}$. Surjectivity on Lie algebras gives local openness.
+
+\paragraph{The derived image for all large primes.}
+Put $H=M^{\der}$. In $\End(\End(V_\Q))$ take the rational linear space spanned geometrically by conjugation by $M$, denoted $W$. This space is defined over $\Q$ by descent. Its dimension equals the rational trace rank at $r$ on $\End(V)$ by reductivity. Theorem~\ref{thm:transfer} gives that rank on the residual representation at every sufficiently large $p$. But the conjugations by $B_p$ lie in the completed saturated lattice in $W$. Their residual span has dimension at least the trace rank, so it fills the reduction of the lattice. In particular it contains the reductions of $\mathrm{ad}(\Lie H)$, since the differential belongs to $W$. Restrict to $\Lie H\oplus\End_H(V_\Q)$ at good primes. Lemma 2 and the full-group implication of Proposition 7 of \cite{Adj} show that $B_p$ contains the image of $H^{\scov}(\Z_p)$. That implication uses only the fixed semisimple $H$, normalization, the product property and Lemma 5 there. It does not require $H$ to arise from geometric loops.
+
+\paragraph{The abelian quotient.}
+The tuple in (b) identifies the filtered type in $M$ at the fiber with the conjugates of the original class, by the tensor argument of \cite[Lemma~3]{Cover}. Only pointwise stabilization of the tuple, equality of the local and transported de Rham tensors, and constancy of the $M$-type enter that argument. Thus \cite[Proposition~4]{Cover} gives the entire integral cover image from the simply connected derived image and inertia above $p$ at every sufficiently large $p$. As in \cite[\S3]{Cover}, the remaining finite quotients have bounded order and are unramified outside a fixed set. Their joint image is finite by Hermite--Minkowski. Since $B$ is a product, the quotients of $B_p$ by the integral cover images are therefore trivial for all sufficiently large $p$. At the omitted primes choose small compact opens in the covering group mapping into $B_p$, using local openness. The resulting product of images is open in $B$ and hence attained by a finite extension of $k$. If the Hodge structure is Hodge-maximal, the cover is the identity. If the original local algebraic groups are connected, each is the algebraic closure of the corresponding projection of the open subgroup just obtained, hence equals $M_{\Q_p}$. Thus $\Gamma\subset M(\A)$ and it is open there.
+\end{proof}
+
+In this argument (a) is a rational Mumford--Tate assertion at the prescribed embedding. Neither it nor (b) follows just from equality of trace ranks. The number-field cover statement itself has an earlier formulation in OpenAI's Theorem J, documented in the source map of \cite{Cover}. The argument here uses no such adelic input.
+
+\paragraph{Scope of the claim.}
+The group-theoretic criterion in \cite{Adj} is separate from the SAC argument. Here the use of SAC includes the scalar frame construction for \emph{families}, the simultaneous realization across levels and the quantitative loss for \emph{varying} matrices. Replacing these by individual dimension identities would leave gaps. No claim of independent verification of the foundational SAC papers, Lean verification of the application, or priority is intended.
+
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CK} A. Cadoret and A. Kret.
+\href{https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf\#page=6}{Galois-generic points on Shimura varieties}, \S3.3.2.1.
+\bibitem{Adj} \href{https://github.com/skyvegetable666/serre-adelic-mumford-tate/blob/main/adjoint.pdf}{An adjoint trace criterion for adelic Galois genericity}. Companion note, Theorem 1 and Section 7.
+\bibitem{Old} \href{https://github.com/skyvegetable666/residual-irreducibility-and-larsen-maximality/blob/c249931999bd023a97c29433457b572aff4349d0/contact-rank.md}{Earlier residual contact argument}, \S\S1--8. See also the
+\href{https://github.com/skyvegetable666/residual-irreducibility-and-larsen-maximality/blob/c249931999bd023a97c29433457b572aff4349d0/contact-transfer.md}{refinement argument}, \S3.
+\bibitem{I} OpenAI. \emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}. Revision \texttt{0364b3e06d1c}. See
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L1853-L1917}{zero count and energy},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L2491-L2579}{guard costs},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L4597-L4663}{projective families},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L4731-L4770}{amplitude},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L5653-L5697}{allowances},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L5698-L5820}{slots and frame rules},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L6917-L6939}{perfect scalar frames},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L8090-L8156}{Euler formula and vanishing}.
+\bibitem{II} OpenAI. \emph{Synthetic arithmetic cohomology II. Comparison to Galois cohomology}. Same revision. See
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex\#L3944-L3967}{rank tests},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex\#L4141-L4164}{simultaneous levels},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex\#L5517-L5578}{controlled divisors and integral projectives},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex\#L5664-L5688}{coefficient change},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex\#L28030-L28040}{uniform loss under reduction}.
+\bibitem{CM} A. Cadoret and B. Moonen. \href{https://arxiv.org/pdf/1508.06426\#page=5}{Integral and adelic aspects of the Mumford--Tate conjecture}, Conjecture 2.5.
+\bibitem{Conrad} B. Conrad. \href{https://math.stanford.edu/~conrad/papers/locchar.pdf\#page=32}{Lifting global representations with local properties}, Appendix B.
+\bibitem{Cover} \href{https://github.com/skyvegetable666/serre-adelic-mumford-tate/blob/main/main.pdf}{The adelic Mumford--Tate image and the Hodge-maximal cover}, companion note, Lemmas 2--3 and Proposition 4. See also its \href{https://github.com/skyvegetable666/serre-adelic-mumford-tate/blob/main/sources.md}{source map}.
+\bibitem{VII} OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex\#L863-L877}{The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields}, definition of translation rank.
+\end{thebibliography}
+\end{document}

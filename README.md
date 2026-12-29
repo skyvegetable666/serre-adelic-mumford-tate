@@ -6,7 +6,27 @@
 
 **Prior work correction.** OpenAI’s [Theorem J](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/J/Spec.lean#L79-L104) already states a stronger exact image description over number fields, including the Hodge-maximality criterion. The initial search missed this declaration. The [source map](sources.md) gives its scope and explains the separate issue of prescribed embeddings over finitely generated fields. The proof here gives a different conditional route.
 
-## Specialization and the Cadoret–Kret question
+## Trace ranks and specialization
+
+[Prime-power transfer, 11 pages](transfer.pdf) · [LaTeX](transfer.tex) · [Adjoint criterion, 10 pages](adjoint.pdf) · [LaTeX](adjoint.tex) · [中文推导](trace-zh.md) · [Sources and scope](sources.md)
+
+**Relative image.** Take a finite sum of cohomology groups of smooth proper families over a smooth geometrically connected variety over a finitely generated field of characteristic zero. Let $\Gamma$ be the simultaneous arithmetic image and $C$ the image at any scheme point. Under the scalar results from SAC I and II specified in [Section 2](transfer.pdf), Corollary 2 gives
+
+$$
+(\exists r,\ [\Gamma_r:C_r]<\infty)
+\iff [\Gamma:C]<\infty
+\iff (\forall p,\ [\Gamma_p:C_p]<\infty).
+$$
+
+This treats the [Cadoret–Kret prediction, §3.3.2.1](https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf#page=6) conditionally. The argument does not require a Mumford–Tate comparison or the archive’s Theorem E. The key change from the earlier residual argument is that the modulus can grow through powers of a **fixed** prime. Theorem 1 then gives characteristic-zero trace rank comparison at every prime, including the starting prime, and residual comparison at all sufficiently large primes. The proof uses exact Frobenius power traces.
+
+**What holds independently of SAC.** Theorems 1 and 12 of the [adjoint paper](adjoint.pdf) characterize joint openness by rational and residual trace ranks. The difference between the ranks for the normalizer Lie algebra and the centralizer detects a diagonal subgroup that the geometric adjoint representation alone can miss. Section 7 uses only the full endomorphism representation for arithmetic comparison. The transfer between primes is a separate step.
+
+**Absolute image.** Theorem 9 of the [transfer paper](transfer.pdf) gives a second deduction of the Hodge-maximal cover result for smooth projective cohomology. In addition to SAC it requires rational Mumford–Tate comparison at one prime for the specified complex embedding and comparison of the defining Hodge tensors at one number-field point. This route removes the assumed uniform local index bound. It does not prove either Hodge input or give an unconditional proof of Serre’s conjecture.
+
+**Review priorities.** Check Lemmas 4–5 and Proposition 8 of the transfer paper for the refinement, family bounds and prime-power kernel construction. Lemmas 5–6 and Corollary 13 of the adjoint paper justify the passage from ranks to the actual joint image. Both papers are research drafts. No independent certification or claim of priority is intended.
+
+## Earlier approach to the Cadoret–Kret question
 
 [Adelic Galois genericity from one prime, 11 pages](specialization.pdf) · [LaTeX](specialization.tex) · [中文推导](specialization-zh.md) · [Prescribed embeddings](prescribed-embedding.md) · [Finite checks](check_specialization.py)
 
@@ -67,7 +87,9 @@ Run the following from the repository root with Python 3.9 or newer and a standa
 ~~~sh
 python3 check_quotient.py
 python3 check_specialization.py
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex specialization.tex
+python3 check_adjoint.py
+python3 check_transfer.py
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex specialization.tex adjoint.tex transfer.tex
 ~~~
 
-The first program compares two finite presentations of integral quotients. The second checks commutator curves and congruence lifting in an upper triangular group and tests the quotient by finite support on periodic binary sequences. Neither program certifies the geometric inputs or the theorems.
+The first program compares two finite presentations of integral quotients. The second checks commutator curves and congruence lifting in an upper triangular group and tests the quotient by finite support on periodic binary sequences. The third checks adjoint blocks, nonsemisimple centralizers, a finite prime-to-characteristic obstruction and congruence lifts. The fourth checks Smith exponents, a small trace table and the kernel bound on finite modules. These programs do not certify the geometric inputs or the theorems.
