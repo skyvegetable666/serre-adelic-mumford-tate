@@ -73,7 +73,7 @@
 {\large Prime powers and the one-prime specialization question}
 \end{center}
 \begin{abstract}
-We give a deduction of the one-prime prediction for adelic Galois genericity from specified results in synthetic arithmetic cohomology (SAC I and II). The arithmetic step compares the rank of a translation table in one local field to its factorization modulo growing prime powers. The target prime can stay fixed. This gives characteristic-zero comparison even at exceptional small primes, in addition to cofinite residual comparison. For a smooth proper family the application only needs the full endomorphism system. We also reduce the absolute adelic problem to one rational Mumford--Tate comparison and marked tensors at a number-field point. All uses of SAC are conditional.
+We give a deduction of the one-prime prediction for adelic Galois genericity from specified results in synthetic arithmetic cohomology (SAC I and II). The arithmetic step compares the rank of a translation table in one local field to its factorization modulo growing prime powers. The target prime can stay fixed. This gives characteristic-zero comparison even at exceptional small primes, in addition to cofinite residual comparison. For a smooth proper family the application only needs the full endomorphism system. We also reduce the absolute adelic problem to one rational Mumford--Tate comparison and marked tensors at a number-field point. Section 9 derives these two inputs conditionally from specified period and Hodge comparisons. We do not certify the cited SAC or comparison results.
 \end{abstract}
 
 \section{Statements}
@@ -417,11 +417,47 @@ The tuple in (b) identifies the filtered type in $M$ at the fiber with the conju
 
 In this argument (a) is a rational Mumford--Tate assertion at the prescribed embedding. Neither it nor (b) follows just from equality of trace ranks. The number-field cover statement itself has an earlier formulation in OpenAI's Theorem J, documented in the source map of \cite{Cover}. The argument here uses no such adelic input.
 
+
+\section{A comparison route to both Hodge inputs}\label{sec:inputs}
+
+We make explicit how to use the proposed arithmetic tensor geometry comparisons without invoking an adelic image theorem. The following are \emph{additional external assumptions}, stated in terms of ordinary Betti, \'etale and de Rham realizations. They are required for finite sums of smooth projective cohomologies and the indicated tensor constructions, at the specified embeddings and after finite extensions.
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Dyadic span.} Over a number field, after the fixed enlargement allowed for the given system, the $\Q_2$-linear span of the orbit of a fixed integral vector is the scalar extension of a rational subspace of the Betti space. Use the point case of \cite[Theorem~6.1]{Mono}, with its availability assumption on a Tate twist of the dual. The field can depend on the construction.
+\item \textbf{Marked comparison.} Over a number field, a rational subspace with finite orbit at $2$ is a Hodge substructure. A rational Hodge vector becomes invariant at every prime over one finite extension, with an algebraic complex de Rham value transported to the filtered local comparisons by every embedding. For the return argument below we also use that a rational vector with finite orbit at $2$ in weight zero is Hodge. These are the indicated directions of the subspace, vector and extension clauses of \cite{Lit}. The interpretation on the actual geometric systems, including compatibility with the filtered comparison, is part of this input.
+\item \textbf{Persistence at the prescribed point.} On a smooth affine spread over the algebraic numbers, a rational weight-zero Hodge tensor at a point generic over $\barq$ stays Hodge along every path. This is the persistence statement of \cite[Proposition~27]{Hen}. One can instead take the return, flag and index inputs listed in \cite[\S2]{Emb} for the systems there, in addition to (2). We explain the substitution below.
+\end{enumerate}
+
+\begin{lemma}[A single tuple for each tensor power]\label{lem:dyadic}
+Inputs \textup{(1)} and \textup{(2)} imply rational Mumford--Tate comparison at $2$ over number fields.
+\end{lemma}
+\begin{proof}
+Let $U$ be the joint Betti space. Pass to a finite extension over which the dyadic algebraic closure $L$ is connected. The defining Hodge tensors have finite orbit by (2), so $L\subseteq M_{\Q_2}$ for the Mumford--Tate group $M$ of $U$.
+
+Fix $j$ and take $Y=(\mathbf1\oplus U\oplus U^\vee)^{\otimes j}$, $d=\dim Y$. Choose a lattice and its basis $(y_1,\ldots,y_d)$. Use (1) on the single vector $(y_1,\ldots,y_d)$ of $Y^{\oplus d}$. Enlarging the field at this step leaves the connected algebraic closure $L$ unchanged. Under the identification by columns with $\End(Y)$, the resulting dyadic span is the linear span of the matrices of $L$ on $Y$, by density. Write it as $R\otimes\Q_2$ with $R$ rational. The action on the columns here is \emph{left multiplication}. The rational subspace $R$ has stable dyadic realization over the enlarged field, hence by (2) it is a Hodge substructure of $Y^{\oplus d}$. Therefore $M$ preserves it in the column action. It contains the identity tuple. Applying $M$ to that tuple puts all the matrices of $M$ on $Y$ in $R$ after scalar extension.
+
+It follows that every linear relation on the matrix coefficients of $L$ on $Y$ holds on $M_{\Q_2}$. These coefficients include all monomials of degree at most $j$ in the original entries and inverse entries. This holds separately for each $j$, since $L$ is unchanged by the further finite extensions. All equations of $L$ thus vanish on $M_{\Q_2}$, giving the reverse inclusion.
+\end{proof}
+
+\begin{corollary}[Conditional Serre implication from the indicated comparisons]\label{cor:serre}
+Assume the scalar SAC inputs of Section~\ref{sec:sac} and comparisons \textup{(1)--(3)} above. Then the conclusion of Theorem~\ref{thm:absolute} holds at the prescribed embedding for every finite sum of smooth projective cohomologies over a finitely generated field of characteristic zero, without hypotheses \textup{(a)}, \textup{(b)} as separate assumptions. In particular it gives the assertion of \cite[Conjecture 2.5]{CM} under these inputs. The same implication holds for smooth proper cohomology and Tate twists by the quotient argument of \cite[\S5]{Cover}.
+\end{corollary}
+
+\begin{proof}
+For clarity about (3), in the alternative using \cite[\S\S2--3]{Emb}, the moving-column and index argument yields algebraic points approaching the marked point where the transported vector is fixed by the dyadic Galois image over the point's field of definition. At this step use the vector clause of (2) to make the vector Hodge. This replaces the appeal there to the number-field adelic assertion. Algebraicity of the marked Hodge germ and genericity then give persistence as in \cite[Proposition~27]{Hen}. This argument and its attribution concern the earlier persistence result. We use only its conclusion in what follows.
+
+On a smooth affine spread take the complex point given by the embedding, generic over the algebraic numbers, and transport the defining tuple of $M$ by paths. By (3) it is Hodge at every algebraic fiber. Choose a closed point $s$ preserving the full dyadic image by \cite[Lemma~4]{Adj}. In the transported marking its Mumford--Tate group $M_s$ is a subgroup of $M$. By Lemma~\ref{lem:dyadic}, $(M_s)_{\Q_2}$ is the connected generic dyadic group. At every other algebraic fiber and every path marking the connected dyadic group is contained in this group. Apply the same lemma to each fiber and descend the inclusions to $\Q$. Thus every such fiber's Hodge map lands in $M_s$. Algebraic points are dense on each complex chart by local \'etale coordinates. Continuity of the Hodge homomorphism forces the original Hodge map to land in $M_s$, so $M=M_s$. This proves (a) at $r=2$.
+
+After killing components at $2$, the same argument on the new spread, or its pullback on a finite \'etale open, gives a closed point preserving that projection. The transported tuple is Hodge there, so (2) gives (b). Theorem~\ref{thm:absolute} applies. To pass to smooth proper cohomology, a smooth projective alteration in characteristic zero gives a split injection by pullback and trace, using the degree on each component. Tate objects are obtained from projective space and duals. The connected-kernel assertion for the induced map of Hodge-maximal covers in \cite[Lemma~6]{Cover} passes the open image on the cover to the quotient. Under the connectedness and Hodge-maximality conditions for the quotient this gives the desired assertion over the original field.
+\end{proof}
+
+The comparison in Lemma~\ref{lem:dyadic} uses rationality of orbit spans at one prime, the marked subspace test and finite orbits of Hodge tensors. It supplies no control of the indices at varying primes. That is where the prime-power transfer and the integral group argument enter. The stronger earlier number-field theorem J is not an input to Corollary~\ref{cor:serre}.
+
 \paragraph{Scope of the claim.}
 The group-theoretic criterion in \cite{Adj} is separate from the SAC argument. Here the use of SAC includes the scalar frame construction for \emph{families}, the simultaneous realization across levels and the quantitative loss for \emph{varying} matrices. Replacing these by individual dimension identities would leave gaps. No claim of independent verification of the foundational SAC papers, Lean verification of the application, or priority is intended.
 
 
-\begin{thebibliography}{9}\small\raggedright
+\begin{thebibliography}{14}\small\raggedright
 \bibitem{CK} A. Cadoret and A. Kret.
 \href{https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf\#page=6}{Galois-generic points on Shimura varieties}, \S3.3.2.1.
 \bibitem{Adj} \href{https://github.com/skyvegetable666/serre-adelic-mumford-tate/blob/main/adjoint.pdf}{An adjoint trace criterion for adelic Galois genericity}. Companion note, Theorem 1 and Section 7.
@@ -446,5 +482,13 @@ The group-theoretic criterion in \cite{Adj} is separate from the SAC argument. H
 \bibitem{Conrad} B. Conrad. \href{https://math.stanford.edu/~conrad/papers/locchar.pdf\#page=32}{Lifting global representations with local properties}, Appendix B.
 \bibitem{Cover} \href{https://github.com/skyvegetable666/serre-adelic-mumford-tate/blob/main/main.pdf}{The adelic Mumford--Tate image and the Hodge-maximal cover}, companion note, Lemmas 2--3 and Proposition 4. See also its \href{https://github.com/skyvegetable666/serre-adelic-mumford-tate/blob/main/sources.md}{source map}.
 \bibitem{VII} OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex\#L863-L877}{The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields}, definition of translation rank.
+\bibitem{Mono} OpenAI. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex\#L2700-L2756}{Monodromy and algebraic relations among periods}, Theorem 6.1.
+\bibitem{Lit} OpenAI, archive revision \texttt{d8a83e95f278}. See the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Proofs/PeriodComparison.lean\#L558-L561}{assembled comparison},
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/G/ComparisonTheorem.lean\#L34-L40}{literal component},
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/G/LiteralDefs.lean\#L117-L118}{tests} and
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/G/LiteralDefs.lean\#L25-L65}{vector, subspace and extension predicates}.
+\bibitem{Hen} A. Henriksson. \href{https://hexagonmath.org/pdf/2612.10554v1\#page=31}{Frobenius classes and the generalized Sato--Tate conjecture}, Lemma 26 and Proposition 27. See also the earlier arguments cited in its \S5.
+\bibitem{Emb} \href{https://github.com/skyvegetable666/serre-adelic-mumford-tate/blob/main/prescribed-embedding.md}{From a specified complex embedding to the adelic image}, companion supplement, Sections 1--3.
 \end{thebibliography}
 \end{document}

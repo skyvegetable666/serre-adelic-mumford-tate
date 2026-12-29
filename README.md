@@ -8,7 +8,7 @@
 
 ## Trace ranks and specialization
 
-[Prime-power transfer, 11 pages](transfer.pdf) · [LaTeX](transfer.tex) · [Adjoint criterion, 10 pages](adjoint.pdf) · [LaTeX](adjoint.tex) · [中文推导](trace-zh.md) · [Sources and scope](sources.md)
+[Prime-power transfer, 13 pages](transfer.pdf) · [LaTeX](transfer.tex) · [Adjoint criterion, 10 pages](adjoint.pdf) · [LaTeX](adjoint.tex) · [中文推导](trace-zh.md) · [Sources and scope](sources.md)
 
 **Relative image.** Take a finite sum of cohomology groups of smooth proper families over a smooth geometrically connected variety over a finitely generated field of characteristic zero. Let $\Gamma$ be the simultaneous arithmetic image and $C$ the image at any scheme point. Under the scalar results from SAC I and II specified in [Section 2](transfer.pdf), Corollary 2 gives
 
@@ -22,7 +22,7 @@ This treats the [Cadoret–Kret prediction, §3.3.2.1](https://webusers.imj-prg.
 
 **What holds independently of SAC.** Theorems 1 and 12 of the [adjoint paper](adjoint.pdf) characterize joint openness by rational and residual trace ranks. The difference between the ranks for the normalizer Lie algebra and the centralizer detects a diagonal subgroup that the geometric adjoint representation alone can miss. Section 7 uses only the full endomorphism representation for arithmetic comparison. The transfer between primes is a separate step.
 
-**Absolute image.** Theorem 9 of the [transfer paper](transfer.pdf) gives a second deduction of the Hodge-maximal cover result for smooth projective cohomology. In addition to SAC it requires rational Mumford–Tate comparison at one prime for the specified complex embedding and comparison of the defining Hodge tensors at one number-field point. This route removes the assumed uniform local index bound. It does not prove either Hodge input or give an unconditional proof of Serre’s conjecture.
+**Absolute image.** Theorem 9 of the [transfer paper](transfer.pdf) gives a second deduction of the Hodge-maximal cover result for smooth projective cohomology. In addition to SAC it requires rational Mumford–Tate comparison at one prime for the specified complex embedding and comparison of the defining Hodge tensors at one number-field point. This route removes the assumed uniform local index bound. Lemma 10 and Corollary 11 derive the Hodge inputs conditionally from dyadic orbit rationality, the marked vector and subspace comparisons, and Hodge persistence at the prescribed point. The deduction covers smooth proper cohomology and Tate twists. These additional comparisons are not consequences of the trace criterion. [Section 8 of the source map](sources.md) records the dependence on earlier work. This is not an unconditional proof of Serre’s conjecture.
 
 **Review priorities.** Check Lemmas 4–5 and Proposition 8 of the transfer paper for the refinement, family bounds and prime-power kernel construction. Lemmas 5–6 and Corollary 13 of the adjoint paper justify the passage from ranks to the actual joint image. Both papers are research drafts. No independent certification or claim of priority is intended.
 
