@@ -4,6 +4,8 @@
 
 [Paper, 9 pages](main.pdf) · [LaTeX](main.tex) · [中文证明](proof-zh.md) · [Frobenius proof](frobenius.md) · [Sources and prior work](sources.md) · [Finite checks](check_quotient.py)
 
+**Prior work correction.** OpenAI’s [Theorem J](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/J/Spec.lean#L79-L104) already states a stronger exact image description over number fields, including the Hodge-maximality criterion. The initial search missed this declaration. The [source map](sources.md) gives its scope and explains the separate issue of prescribed embeddings over finitely generated fields. The proof here gives a different conditional route.
+
 For a fixed variety, a bound on each local Galois index leaves open the possibility of a missing coset at infinitely many primes. This note computes those cosets under two explicit inputs. The resulting criterion applies to Serre’s [adelic Mumford–Tate conjecture](https://arxiv.org/pdf/1508.06426#page=5) and to [Lin’s Conjecture 5.2.8](https://arxiv.org/pdf/2510.10403#page=23) when Hodge maximality fails.
 
 ### Main result

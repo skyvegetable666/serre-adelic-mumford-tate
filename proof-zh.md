@@ -2,6 +2,8 @@
 
 **条件性证明，独立审查尚未完成。** [英文论文](main.pdf)与[来源说明](sources.md)列出了用到的外部结论。以下推导把它们作为假设，不把预印本或内部 Lean 声明当作已经完成的独立核验。
 
+**查重更正。** OpenAI 在 2026 年 12 月 15 日已公开的[定理 J](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/J/Spec.lean#L79-L104)中写出了数域上的精确 adelic 像和 Hodge 极大性判据，并给出了[整体边界类与局部同余条件](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/J/ImageDefs.lean#L102-L124)。初次检索漏掉了这一声明。下文数域部分是从两个假设出发的另一条推导，不主张首创。对超越次数为正的有限生成域，要区分给定复嵌入与非常一般的复嵌入，详见[来源说明](sources.md)。
+
 ## 1. 命题和假设
 
 设 $k\subset\mathbb C$ 是特征零有限生成域。先取 $k$ 上光滑射影簇的有限多个 Betti 上同调群之直和 $V$，次数可以不同。固定整格，令 $G=\mathrm{MT}(V)$。Hodge 余特征标 $\mu$ 在 $(a,b)$ 型上作用为 $z^{-a}$。在几何极大环面 $T$ 中定义
