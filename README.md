@@ -6,6 +6,14 @@
 
 **Prior work correction.** OpenAI’s [Theorem J](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/J/Spec.lean#L79-L104) already states a stronger exact image description over number fields, including the Hodge-maximality criterion. The initial search missed this declaration. The [source map](sources.md) gives its scope and explains the separate issue of prescribed embeddings over finitely generated fields. The proof here gives a different conditional route.
 
+## A single trace table and graded periods
+
+[Latest argument, 9 pages](graded.pdf) · [LaTeX](graded.tex) · [中文推导](graded-zh.md) · [Finite examples](check_graded.py) · [Source map](sources.md)
+
+**What the reduction proves.** Theorem 1 gives an alternative route to the absolute image at a prescribed embedding. After rational comparison at one prime, use just the conjugation action on $\mathrm{End}(V)$ at one number-field fiber. Its trace rank controls the derived group. Common Frobenius polynomials recover the torus dimension. A direct argument with the geometric fundamental group handles the whole infinite product, independently of the one-prime specialization prediction.
+
+**What still needs comparison.** Proposition 3 uses finitely many scalar Hodge–Tate pairings at each prime. It suffices that each row vanishes on its own set of extensions of positive Haar measure for the specified embedding labels. The measure lemma does not guarantee that such a set exists. Section 6 spells out the linear equations in the inverse period matrix that would suffice. Corollary 7 relies on the named SAC inputs, dyadic and prescribed-embedding results, and the geometric interpretation of the archive's `pPeriod` statement. It remains conditional.
+
 ## Trace ranks and specialization
 
 [Prime-power transfer, 13 pages](transfer.pdf) · [LaTeX](transfer.tex) · [Adjoint criterion, 10 pages](adjoint.pdf) · [LaTeX](adjoint.tex) · [中文推导](trace-zh.md) · [Sources and scope](sources.md)
@@ -22,7 +30,7 @@ This treats the [Cadoret–Kret prediction, §3.3.2.1](https://webusers.imj-prg.
 
 **What holds independently of SAC.** Theorems 1 and 12 of the [adjoint paper](adjoint.pdf) characterize joint openness by rational and residual trace ranks. The difference between the ranks for the normalizer Lie algebra and the centralizer detects a diagonal subgroup that the geometric adjoint representation alone can miss. Section 7 uses only the full endomorphism representation for arithmetic comparison. The transfer between primes is a separate step.
 
-**Absolute image.** Theorem 9 of the [transfer paper](transfer.pdf) gives a second deduction of the Hodge-maximal cover result for smooth projective cohomology. In addition to SAC it requires rational Mumford–Tate comparison at one prime for the specified complex embedding and comparison of the defining Hodge tensors at one number-field point. This route removes the assumed uniform local index bound. Lemma 10 and Corollary 11 derive the Hodge inputs conditionally from dyadic orbit rationality, the marked vector and subspace comparisons, and Hodge persistence at the prescribed point. The deduction covers smooth proper cohomology and Tate twists. These additional comparisons are not consequences of the trace criterion. [Section 8 of the source map](sources.md) records the dependence on earlier work. This is not an unconditional proof of Serre’s conjecture.
+**Earlier absolute argument.** Theorem 9 of the [transfer paper](transfer.pdf) gives a second deduction of the Hodge-maximal cover result for smooth projective cohomology. In addition to SAC it requires rational Mumford–Tate comparison at one prime for the specified complex embedding and comparison of the defining Hodge tensors at one number-field point. This route removes the assumed uniform local index bound. Lemma 10 and Corollary 11 derive the Hodge inputs conditionally from dyadic orbit rationality, the marked vector and subspace comparisons, and Hodge persistence at the prescribed point. The deduction covers smooth proper cohomology and Tate twists. These additional comparisons are not consequences of the trace criterion. [Section 8 of the source map](sources.md) records the dependence on earlier work. This is not an unconditional proof of Serre’s conjecture.
 
 **Review priorities.** Check Lemmas 4–5 and Proposition 8 of the transfer paper for the refinement, family bounds and prime-power kernel construction. Lemmas 5–6 and Corollary 13 of the adjoint paper justify the passage from ranks to the actual joint image. Both papers are research drafts. No independent certification or claim of priority is intended.
 
@@ -89,7 +97,8 @@ python3 check_quotient.py
 python3 check_specialization.py
 python3 check_adjoint.py
 python3 check_transfer.py
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex specialization.tex adjoint.tex transfer.tex
+python3 -B check_graded.py
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex specialization.tex adjoint.tex transfer.tex graded.tex
 ~~~
 
-The first program compares two finite presentations of integral quotients. The second checks commutator curves and congruence lifting in an upper triangular group and tests the quotient by finite support on periodic binary sequences. The third checks adjoint blocks, nonsemisimple centralizers, a finite prime-to-characteristic obstruction and congruence lifts. The fourth checks Smith exponents, a small trace table and the kernel bound on finite modules. These programs do not certify the geometric inputs or the theorems.
+The first program compares two finite presentations of integral quotients. The second checks commutator curves and congruence lifting in an upper triangular group and tests the quotient by finite support on periodic binary sequences. The third checks adjoint blocks, nonsemisimple centralizers, a finite prime-to-characteristic obstruction and congruence lifts. The fourth checks Smith exponents, a small trace table and the kernel bound on finite modules. The fifth compares spectra and conjugation ranks and tests the extra projective coordinate and measure examples. These programs do not certify the geometric inputs or the theorems.
