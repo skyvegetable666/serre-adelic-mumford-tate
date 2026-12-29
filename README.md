@@ -1,14 +1,31 @@
 # The adelic Mumford–Tate image and the Hodge-maximal cover
 
-**Conditional research note · 29 December 2026 · Independent review pending**
+**Conditional research notes · 29 December 2026 · Independent review pending**
 
 [Paper, 9 pages](main.pdf) · [LaTeX](main.tex) · [中文证明](proof-zh.md) · [Frobenius proof](frobenius.md) · [Sources and prior work](sources.md) · [Finite checks](check_quotient.py)
 
 **Prior work correction.** OpenAI’s [Theorem J](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/J/Spec.lean#L79-L104) already states a stronger exact image description over number fields, including the Hodge-maximality criterion. The initial search missed this declaration. The [source map](sources.md) gives its scope and explains the separate issue of prescribed embeddings over finitely generated fields. The proof here gives a different conditional route.
 
+## Specialization and the Cadoret–Kret question
+
+[Adelic Galois genericity from one prime, 11 pages](specialization.pdf) · [LaTeX](specialization.tex) · [中文推导](specialization-zh.md) · [Finite checks](check_specialization.py)
+
+Take a smooth projective family over a smooth geometrically connected variety over a finitely generated field of characteristic zero. Let $\Gamma$ be its simultaneous Galois image in one cohomological degree, and let $C$ be the image at any scheme point. Write $L$ for connected algebraic monodromy. Under the two number-field hypotheses E1 and E2 of the specialization paper, Theorem 1 proves
+
+$$
+\left(\exists r,\ \dim L(C_r)=\dim L(\Gamma_r)\right)
+\quad\Longleftrightarrow\quad [\Gamma:C]<\infty.
+$$
+
+This covers the prediction in [Cadoret–Kret, §3.3.2.1](https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf#page=6) and also treats complements of relative strict normal crossings divisors. The proof uses a common rational algebraic group and fixed-degree residual equations at one number-field specialization. These are explicit assumptions drawn from [Theorem E](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/BaseDefs.lean#L85-L124). The relative theorem does not assume Theorem J. Section 5 gives alternatives to E2 in the reductive case via Larsen maximality or one fixed tensor trace table. Neither alternative proves the required input.
+
+Proposition 7 gives a finite quotient that detects equality of the **joint** images after omitting finitely many primes. In a separate application, Theorem 9 assumes the number-field result J and reduces the absolute adelic statement to rational comparison at one prime for the prescribed embedding.
+
+## The absolute image and the cover
+
 For a fixed variety, a bound on each local Galois index leaves open the possibility of a missing coset at infinitely many primes. This note computes those cosets under two explicit inputs. The resulting criterion applies to Serre’s [adelic Mumford–Tate conjecture](https://arxiv.org/pdf/1508.06426#page=5) and to [Lin’s Conjecture 5.2.8](https://arxiv.org/pdf/2510.10403#page=23) when Hodge maximality fails.
 
-### Main result
+### Main result of the cover paper
 
 Take a finite sum of cohomology groups of smooth projective varieties over a finitely generated field of characteristic zero with a chosen complex embedding. The conclusion passes to smooth proper cohomology, Tate twists and compatible tensor subquotients. Let $G$ be the Mumford–Tate group and $\mu$ its Hodge cocharacter. Put
 
@@ -41,7 +58,7 @@ For the Tate line $\mathbb Q(2)$, $A=\mathbb Z/2$ with trivial action. The local
 * For the second input we use a proposed geometric reading of [two internal comparison fields](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/G/NativeDefs.lean#L68-L72) in OpenAI’s arithmetic tensor geometry archive. The [source map](sources.md) specifies the required period matrix, filtration and embeddings. Rational monodromy comparison alone does not give this step.
 * The mixed consequence additionally uses [Goel’s simultaneous unipotent statement](https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/blob/c9be9f38715cc2fa10a478012118efa5591d67e1/integral_mumford_tate_mixed_motives_v5.tex#L82-L101) and a compatible presentation of the graded object.
 
-The note proves an implication with the hypotheses stated on page 2. The cited recent proofs and their formal-to-geometric interpretation have not been independently certified here. The adelic result itself has no Lean verification in this repository. No priority claim is made. The draft and checks were developed with AI assistance.
+The cover paper proves an implication with the hypotheses in Section 1. The specialization paper states its own inputs separately. The cited recent proofs and their formal-to-geometric interpretation have not been independently certified here. The adelic result itself has no Lean verification in this repository. No priority claim is made. The draft and checks were developed with AI assistance.
 
 ### Reproduce
 
@@ -49,7 +66,8 @@ Run the following from the repository root with Python 3.9 or newer and a standa
 
 ~~~sh
 python3 check_quotient.py
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+python3 check_specialization.py
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex specialization.tex
 ~~~
 
-The Python program checks examples of the integral quotient calculation using independent finite presentations. It does not certify the geometric inputs or the theorem.
+The first program compares two finite presentations of integral quotients. The second checks commutator curves and congruence lifting in an upper triangular group and tests the quotient by finite support on periodic binary sequences. Neither program certifies the geometric inputs or the theorems.

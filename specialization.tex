@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,enumitem,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18324C}
+\definecolor{sea}{HTML}{016C69}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Research draft},pdftitle={Adelic Galois genericity from one prime}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Adelic Galois genericity}
+\fancyhead[R]{\small\color{sea}Conditional research note}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=4pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A_f}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\GQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\gsharp}{G^\sharp}
+\newcommand{\ksharp}{K^\sharp}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\zhat}{\widehat{\Z}}
+\newcommand{\barq}{\overline{\Q}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\bF}{\overline{\F}}
+\newcommand{\alg}[1]{\overline{#1}^{\,\Zar,\circ}}
+\newcommand{\Afinite}{\mathbb A_f}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{sea} CONDITIONAL RESEARCH NOTE \quad / \quad 29 DECEMBER 2026}\par
+\vspace{10pt}
+{\LARGE\bfseries\color{navy} Adelic Galois genericity from one prime\par}
+\vspace{6pt}
+{\large Specialization and the lower central series}
+\end{center}
+
+\begin{abstract}
+We reduce the Galois-genericity prediction of Cadoret and Kret for smooth projective families to two number-field assertions about equations of Galois images. Equality of the dimensions of connected algebraic monodromy at just one prime suffices. The proof controls the last term of the lower central series without assuming reductivity. The geometric fundamental group has finite image in the complementary nilpotent quotient by a weight-one and weight-two argument on finite covers. This also treats complements of relative strict normal crossings divisors. A separate application relates Serre's adelic conjecture at a prescribed embedding to rational comparison at a single prime. All uses of recent archive statements are conditional.
+\end{abstract}
+
+\section{The relative question}\label{sec:statement}
+
+Let $k$ be finitely generated over $\Q$ and $S/k$ smooth, separated, geometrically connected and of finite type. Use a finite sum of degree-$w$ ordinary cohomologies of smooth projective families over $S$, allowing different degrees. We also allow the complement of a relative strict normal crossings divisor in each such family. Use the integral lattices modulo torsion. Let
+\[
+ \Gamma=\rho(\pi_1(S)),\qquad
+ \Delta=\rho(\pi_1(S_{\bar k})),\qquad
+ C=\rho_s(\Gal(\overline{k(s)}/k(s)))\subseteq\Gamma
+\]
+in one marking, for \emph{any} scheme point $s$. The representation is the product of the corresponding \'etale representations over all rational primes. Subscripts indicate projections. Write $L(D)$ for the identity component of the algebraic closure of a local matrix group $D$ over the corresponding local field.
+
+\paragraph{Number-field hypothesis (E).}
+For such a finite sum over a number field, and over its fixed finite extensions, assume the following in a common integral Betti basis.
+\begin{enumerate}[label=\textbf{E\arabic*.}]
+\item The Zariski closures of the images at all primes are base changes of one algebraic subgroup of $\GL_n$ over $\Q$.
+\item When this group $G$ is connected, for each fixed $b$ and all sufficiently large $\ell$, every polynomial over $\bF_\ell$ of degree at most $b$ in matrix and inverse entries vanishing on the residual image vanishes on the geometric special fiber of the schematic closure of $G$.
+\end{enumerate}
+The coefficients in E2 may depend on $\ell$. The two clauses are the proposed geometric interpretation of parts of Theorem E in \cite{Archive}. Section~\ref{sec:sources} gives precise references. Only a single number-field specialization and finite extensions of its field will be used for each instance.
+
+\begin{theorem}[Specialization]\label{thm:CK}
+Assume (E). The following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item For one prime $r$, $\dim L(C_r)=\dim L(\Gamma_r)$.
+\item For one prime $r$, $C_r$ is open in $\Gamma_r$.
+\item $C$ is open in $\Gamma$.
+\item For every prime $\ell$, $C_\ell$ is open in $\Gamma_\ell$.
+\end{enumerate}
+\end{theorem}
+
+For smooth projective cohomology the equivalence of (ii)--(iv) is the prediction of Cadoret--Kret \cite[\S3.3.2.1]{CK}. The condition concerns the actual arithmetic image of the family. It imposes no Hodge maximality on the fiber. In particular a constant family need not have open image in an ambient algebraic group. The only implication requiring proof is (i) to (iii). A projected finite-index compact subgroup has finite index and is closed, hence open. A finite-index subgroup has the same connected algebraic closure.
+
+The argument has two steps. At a number-field fiber we control an integral subgroup of the algebraic monodromy group. We then show that the geometric variation of the original family lies virtually in this subgroup. This avoids comparison of Hodge and Hodge--Tate cocharacters. In the reductive case one can replace E2 by Larsen maximality as specified in Section~\ref{sec:larsen}.
+
+\section{An integral lemma for connected linear groups}\label{sec:local}
+
+For a connected linear group $G/\Q$ put $G_1=G$, $G_{i+1}=[G,G_i]$ and $P=G_{m+1}=G_{m+2}$ for some $m\ge 1$ at which this descending series stabilizes. We use closed algebraic commutator subgroups. They are connected, by taking products of the connected commutator images containing the identity. In characteristic zero
+\[
+ \Lie G_{i+1}=[\frg,\Lie G_i],\qquad
+ \frg=\Lie G,\qquad [\frg,\frp]=\frp,\quad \frp=\Lie P.
+\]
+For the Lie identity, the mixed derivative of the commutator gives one inclusion. For the reverse let $W=[\frg,\Lie G_i]$. This is an ideal and is $G$-stable by connectedness. The action of $G$ on $\Lie G_i/W$ has zero differential, hence is trivial. Also $G_i$ acts trivially on $\frg/W$ by the same argument. Thus the logarithmic derivative of every commutator $[g,h]$ with $h\in G_i$ lies in $W$, by the product rule. The same holds for products of such commutators and inverses. A finite product of these images is dense in $G_{i+1}$ by dimension stabilization. Generic smoothness gives the reverse inclusion.
+
+For an algebraic subgroup $D$ in our marking write $K_\ell(D)=D(\Q_\ell)\cap\GL_n(\Z_\ell)$.
+
+\begin{proposition}[Integral lower central series]\label{prop:local}
+Let $B_\ell\subset K_\ell(G)$ be closed and Zariski dense for each $\ell$. Assume E2 for these subgroups. Then
+\[
+ \sup_\ell [K_\ell(P):K_\ell(P)\cap B_\ell]<\infty.
+\]
+For all sufficiently large $\ell$, the intersection contains the entire first congruence subgroup of $K_\ell(P)$.
+\end{proposition}
+
+\begin{proof}
+At a fixed prime put $\mathfrak b=\Lie B_\ell$. Its stabilizer contains $B_\ell$, hence $G_{\Q_\ell}$, so it is an ideal. The action of $B_\ell$ on $\frg_{\Q_\ell}/\mathfrak b$ has zero derivative and thus finite image by compactness and local analyticity. The Zariski closure of that image is connected, so it is trivial. Differentiating gives $[\frg,\frg]_{\Q_\ell}\subseteq\mathfrak b$. Consequently $B_\ell\cap K_\ell(P)$ is open in $K_\ell(P)$ by local exponential coordinates. This handles any fixed finite set.
+
+For the uniform assertion, spread out $G,G_i,P$ and their inclusions over a localization of $\Z$, using smooth models with geometrically connected fibers. The commutator maps have the indicated targets after spreading out. The Lie equalities hold after inverting finitely many primes, since they are equalities of spans of finitely many brackets. Write $\cG,\cP$ for these models. Work at a remaining prime with $k_0=\F_\ell$, using the same Lie letters for the reductions. If $P=1$ there is nothing to prove.
+
+\paragraph{Unipotent logarithms.}
+Let $R$ be the image of $B_\ell$ modulo $\ell$ and put
+\[
+ U=\mathrm{span}_{k_0}\{\log u:u\in R\ \text{unipotent}\}.
+\]
+Take $\ell>2n$. The truncated polynomials $\exp(t\log u)$ and $\exp(-t\log u)$ have degree at most $n-1$ and are inverse. At the $\ell$ elements of $k_0$ they give powers of $u$ and its inverse. Substitution in a fixed finite defining list for $\cG$ gives polynomials of bounded degree vanishing at all those values, hence identically for large $\ell$. Differentiating at zero gives $U\subseteq\frg$. This space is $R$-stable. The equations expressing stability have degree at most two in matrix and inverse entries, so E2 makes $U$ stable under the whole geometric group. It is an ideal.
+
+The image of $R$ on $\frg/U$ has order prime to $\ell$. Indeed every $\ell$-element is unipotent, and it acts trivially there since $\Ad(u)=\exp(\mathrm{ad}\log u)$, valid by the truncated identity for $\ell>2n$. Apply this to a Sylow subgroup. Jordan's theorem gives an abelian normal subgroup in the image of index bounded solely in terms of $n$, since $\dim\frg\le n^2$. For this prime-to-$\ell$ use one can lift the representation to characteristic zero. The inverse image of the finite group in $\GL_{\dim(\frg/U)}(\Z_\ell)$ has pro-$\ell$ kernel, so compatible sections exist by Schur--Zassenhaus on finite quotients and compactness. Apply the characteristic-zero theorem to the lift. See also \cite{Larsen}.
+
+Choose $a$ the factorial of an integer bounding this index. For $x,y\in R$, the operators induced by $\Ad(x)^a$ and $\Ad(y)^a$ on $\frg/U$ commute. Their matrix commutation equations have degree at most $2a$ in each variable separately. Apply E2 first with $y$ fixed in $R$, then with arbitrary geometric $x$ fixed. The equations hold for all $x,y\in\cG(\bar k_0)$. Coordinates for the induced operators may be taken by choosing fixed linear lifts and projections. In particular there is no dependence of the degree bound on the choice of $U$.
+
+The $a$-power map is dominant since its derivative at the identity is invertible for $\ell>a$. Thus the entire adjoint action on $\frg/U$ has commutative image. Differentiating gives
+\[
+                 [[\frg,\frg],\frg]\subseteq U,
+                 \qquad \frp\subseteq U.
+\]
+The last inclusion uses $[\frg,\frp]=\frp$ twice. This is where working with the stable term avoids a reductivity assumption.
+
+\paragraph{Forcing the exact target.}
+Put $U_0=U$ and
+\[
+ U_{i+1}=\mathrm{span}_{k_0}\{(\Ad g-1)v:g\in R,\ v\in U_i\}.
+\]
+E2 applied to the condition $(\Ad g-1)U_i\subseteq U_{i+1}$ gives $[\frg,U_i]\subseteq U_{i+1}$ by differentiation. Hence $\frp\subseteq U_i$ for every $i$. For $g_1,\ldots,g_m\in R$ and a unipotent $u\in R$ consider
+\[
+ W(t)=[g_m,[g_{m-1},\ldots,[g_1,\exp(t\log u)]\ldots]],
+ \qquad [x,y]=xyx^{-1}y^{-1}.
+\]
+These curves take values in $\cP$, and their tangent vectors at zero span $U_m$. Thus $U_m=\frp$. This also shows why taking derivatives of the logarithm curves alone would be insufficient. The nested words already land in $P$ when evaluated on characteristic-zero lifts.
+
+\paragraph{Counting modulo $\ell$.}
+Choose $d=\dim P$ such curves whose tangents form a basis. Their ordered product in separate parameters has full differential at the origin. Select $d$ matrix coordinates with nonsingular minor there. This gives a polynomial map $k_0^d\to k_0^d$ of degree bounded independently of $\ell$, as $n$ and $m$ are fixed. At least $\ell^d-O(\ell^{d-1})$ inputs have nonzero Jacobian by the polynomial zero bound. Such inputs are isolated in their geometric fibers. Each fiber has only a bounded number of isolated solutions by the affine B\'ezout bound, including in the presence of other positive-dimensional components.
+
+For every parameter value in $k_0$, replace each exponential by the corresponding integral power of a lift of $u$ in $B_\ell$, and use lifts of the $g_i$ there as well. The word is in $B_\ell\cap K_\ell(P)$. Its reduction is the chosen value. The reduction of this intersection therefore has size $\gg\ell^d$. On the other hand $\#\cP(k_0)=O(\ell^d)$ by spreading out a finite Noether normalization and a finite generating set of its coordinate module. This proves a uniform bound at the residue level.
+\paragraph{The congruence kernel.}
+Write $K_j$ for the level $\ell^j$ kernel of $\cP(\Z_\ell)$. For any lift $\tilde u$ as above,
+\[
+                  \tilde u^\ell\equiv1+\ell\log u\pmod{\ell^2}.
+\]
+Indeed $(\tilde u-1)^n$ is divisible by $\ell$, so the last binomial term vanishes modulo $\ell^2$ when $\ell\ge 2n$. The other terms give the logarithm by $\binom{\ell}{j}/\ell\equiv(-1)^{j-1}/j\bmod\ell$ for $1\le j<\ell$. Insert $\tilde u^\ell$ into the innermost slot of each lifted word. Its class in $K_1/K_2=\frp$ is precisely the tangent of that curve, since $[g,1+\ell Y]$ gives $(\Ad\bar g-1)\bar Y$ to first order. These elements span the layer. For odd $\ell$, raising to the $\ell$th power transfers each vector to the next layer unchanged in the standard identifications $K_j/K_{j+1}=\frp$ from smoothness. Successive approximation and closedness give $K_1\subset B_\ell$. This finishes the proof.
+\end{proof}
+
+The argument draws on the unipotent logarithm method of Nori and Larsen and the reductive calculation of Goel \cite[\S5]{Pure}. Here the target can be nonreductive and need not be perfect. For instance the last term in the affine group of the line is its additive subgroup.
+
+\section{Geometric monodromy in a nilpotent quotient}\label{sec:geom}
+
+\begin{lemma}\label{lem:weight}
+If $Y$ is smooth and geometrically connected of finite type over a finitely generated field $F/\Q$, then
+\[
+ \mathrm{Hom}_{\mathrm{cont}}(\pi_1(Y_{\bar F}),\Q_r)^{\Gal(\bar F/F)}=0 .
+\]
+\end{lemma}
+\begin{proof}
+This is the invariant subspace of $H^1_{\et}(Y_{\bar F},\Q_r)$. We can shrink to a dense affine open since the map on fundamental groups is surjective by normality. Choose a smooth projective compactification with normal crossings boundary by resolution. After finite extension we may assume its geometric boundary components are defined over $F$. The Gysin sequence exhibits $H^1$ as an extension of a subspace of a sum of $\Q_r(-1)$ by $H^1$ of the compactification. For this assertion one may remove the boundary intersections first, using purity in codimension at least two. Spread out the projective compactification smoothly and properly over a normal finite-type integral model over $\Z[1/r]$. At a closed point with residue cardinality $q_0$, geometric Frobenius on its first cohomology has eigenvalues of absolute value $q_0^{1/2}$ by \cite{Weil}, and on $\Q_r(-1)$ it acts by $q_0$. Smooth proper base change and the surjection from the generic Galois group onto the fundamental group of the model exclude invariants in both outer terms.
+\end{proof}
+
+\begin{lemma}\label{lem:geom}
+Fix $r$. Suppose $L(\Gamma_r)=G_{\Q_r}$ for a connected rational group $G$ in the chosen Betti marking. There exists an open subgroup $\Delta'\subseteq\Delta$ with
+\[
+                    \Delta'\subseteq\prod_\ell K_\ell(P).
+\]
+\end{lemma}
+\begin{proof}
+Choose an embedding of $k(s)$ into $\C$ over the chosen embedding of $k$ and use $s$ as a rational point over $k(s)$. Extension of algebraically closed fields in characteristic zero identifies the geometric fundamental groups. The section given by $s$ acts on $N=\pi_1(S_{\bar k})$. After a finite extension $F/k(s)$ its $r$-adic image lies in $G(\Q_r)$, since the component group is finite. The preimage $N_1$ of $G(\Q_r)$ in $N$ is open and stable under this section over $F$.
+
+Inductively suppose $N_i$ is open, stable and maps into $G_i(\Q_r)$. Its image in $(G_i/G_{i+1})(\Q_r)$ is compact abelian. Conjugation by the section is trivial on this quotient. If the image is infinite, it has a nonzero continuous homomorphism to $(\Q_r,+)$. Indeed it is an abelian compact $r$-adic Lie group with a positive-dimensional logarithm chart on an open subgroup. A nonzero linear form on this chart extends by multiplying arguments by the index of the subgroup and dividing values by that index.
+
+The resulting homomorphism $N_i\to\Q_r$ is invariant under the section. But $N_i\rtimes\Gal(\bar F/F)$ is an open subgroup of the split fundamental group of $S_F$. Its finite \'etale cover is geometrically connected because the subgroup projects onto the full Galois group. Its geometric fundamental group is $N_i$. Lemma~\ref{lem:weight} gives a contradiction. Thus the image is finite, and we take its kernel for $N_{i+1}$.
+
+Now $N_{m+1}$ maps into $P(\Q_r)$. Topological loops in this open subgroup are dense there by complex comparison. Each acts by one integral Betti matrix at every prime. A rational matrix in $P(\Q_r)$ lies in $P(\Q)$, so its images all lie in $K_\ell(P)$. Taking closures proves the assertion for the image $\Delta'$ of $N_{m+1}$, which is open in $\Delta$ by finite index and compactness.
+\end{proof}
+
+\section{One number-field fiber suffices}\label{sec:transfer}
+
+\paragraph{Comparison conventions.}
+For a smooth projective family the marking and specialization statements used below follow from smooth proper base change and Betti comparison with finite coefficients. For a relative normal crossings complement, remove the divisors successively. Each new divisor in the remaining family is smooth over the base, itself a complement of fewer divisors in a smooth projective family. The Gysin sequence and induction give lissity and base change with finite coefficients, hence for the inverse limits and the torsion-free quotients. One can work first with finite coefficients on a common smooth model in characteristic zero. Subquotients and extensions of locally constant constructible sheaves of finite modules are locally constant constructible. The topological family of pairs is locally trivial by the proper stratified submersion theorem applied to the strata of the relative divisor and its complement. The comparison is compatible with these local systems. In particular one path gives a marking simultaneously at every prime.
+
+\begin{lemma}\label{lem:fiber}
+For a chosen prime $r$, there is a number-field fiber of a spread of the system at $s$ whose simultaneous image is a subgroup of $C$ and whose projection at $r$ is exactly $C_r$. After a finite extension of that number field one can arrange a product image $B=\prod_\ell B_\ell\subset C$ with $L(B_r)=L(C_r)$ and connected algebraic closure at $r$.
+\end{lemma}
+\begin{proof}
+Take a smooth geometrically connected model of $k(s)$ over its number field of constants and shrink to spread the fibers and the divisors with the stated smoothness properties. The function-field Galois image is the full arithmetic fundamental group image of the model by normality. Use one complex path to mark the fiber at any closed point. Its image is then a subgroup of $C$.
+
+Choose an open normal finitely generated pro-$r$ subgroup $V\subseteq C_r$ using the compact $r$-adic Lie group structure. Its Frattini subgroup $\Phi(V)$ is characteristic in $V$ and open. Apply Hilbert irreducibility to the finite connected cover for $C_r/\Phi(V)$ to get a closed point with connected fiber on that cover. Equivalently the specialized image maps onto that finite quotient. This also holds for a zero-dimensional model by taking its only point. The intersection with $V$ maps onto $V/\Phi(V)$, hence equals $V$. The projected image is all of $C_r$.
+
+Pass to a finite extension killing components at $r$, then apply almost independence \cite[Theorem~1.1]{GP}. For a joint sum of $H^{d_i}(X_i)$ choose $b$ and $q$ with $d_i+b\le q\le d_i+2b$ for all $i$, and put $a_i=q-d_i-b$. The sum is a compatible summand of $H^q(Y)(b)$, where
+\[
+       Y=\coprod_i X_i\times(\mathbb P^1)^{a_i}\times\Gm^{b-a_i}.
+\]
+This follows from the top nonzero degrees on the auxiliary factors. The theorem of Gajda and Petersen allows separated schemes of finite type, and independence passes to the summand. Compare \cite[\S3]{Mixed}. Finite-index restriction preserves the connected algebraic closure, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:CK}]
+Assume (i). Since $C_r\subseteq\Gamma_r$, the two connected groups coincide. Use Lemma~\ref{lem:fiber} at $r$. By E1 over the final number field, the closures of $B_\ell$ are all the base changes of the same rational group $G$ in the marking transported to $s$. It is connected by the choice at $r$. In particular $G_{\Q_r}=L(\Gamma_r)$. The hypotheses of Proposition~\ref{prop:local} hold by E2. Write
+\[
+              J_\ell=B_\ell\cap K_\ell(P),\qquad
+              [K_\ell(P):J_\ell]\le c .
+\]
+By Lemma~\ref{lem:geom} an open subgroup $\Delta'$ of $\Delta$ lies in the product of the $K_\ell(P)$.
+
+The group $\Delta'$ is topologically finitely generated, since $S(\C)$ has finite CW type and open subgroups of finitely generated profinite groups are finitely generated. Act on the cosets of each $J_\ell$ and pad the resulting permutation sets to $c$ letters. There are only finitely many continuous maps $\Delta'\to\mathfrak S_c$ that are homomorphisms, by the choices of images of a finite generating set. Their kernels have open intersection. In particular
+\[
+            \Delta'\cap\prod_\ell J_\ell
+                 \ \text{is open in }\Delta',\qquad
+            \prod_\ell J_\ell\subseteq B\subseteq C .
+\]
+The product assertion in Lemma~\ref{lem:fiber} is essential here. We have proved $[\Delta:\Delta\cap C]<\infty$.
+
+Finally the image of $\Gal(\overline{k(s)}/k(s))$ in $\Gal(\bar k/k)$ is open because the relative algebraic closure of $k$ in $k(s)$ is finite over $k$. The fundamental group sequence implies $[\Gamma:\Delta C]<\infty$. Multiplication of indices gives $[\Gamma:C]<\infty$. The subgroup $C$ is compact and hence closed, so it is open.
+\end{proof}
+
+\begin{corollary}[Simultaneous specialization]\label{cor:joint}
+Under (E), for any prescribed nonempty finite set of primes and any finite continuous quotient of $\Gamma$, one can choose a closed point of $S$ realizing the full \emph{joint} image at those primes and in the finite quotient, with finite index in the complete adelic image. Such points meet every nonempty open of $S$.
+\end{corollary}
+\begin{proof}
+In the prescribed compact image take the product of sufficiently small open normal pro-$\ell$ congruence subgroups in the ambient factors, with the identity in the finite quotient, and intersect with that image. This open normal subgroup is the product of its finitely many pro-$\ell$ factors. Indeed powers selecting one coordinate converge along exponents chosen by the Chinese remainder theorem. Each projection is a compact $\ell$-adic Lie group, so the product of the local Frattini subgroups is characteristic and open. Surjectivity onto the resulting finite quotient forces equality of the joint image by the same argument as in Lemma~\ref{lem:fiber}. Use Hilbert irreducibility over the finitely generated field $k$ on the chosen open, then Theorem~\ref{thm:CK}. This does not assert simultaneous equality at infinitely many prescribed primes.
+\end{proof}
+
+\section{Role of Larsen maximality}\label{sec:larsen}
+
+Suppose in Lemma~\ref{lem:fiber} that E1 holds with $G$ reductive. In this case $P=G^{\der}$. One may replace E2 by the conclusion of Larsen's maximality conjecture \cite[Conjecture~1.1]{HLmax} for this number-field system over the final field. Here is the local verification, also explaining why no torus comparison is needed.
+
+For all large $\ell$ use reductive models and their simply connected derived covers. In $G^{\scov}(\Q_\ell)$ the inverse image of the adjoint projection of $B_\ell$ lies in $G^{\scov}(\Z_\ell)$ by finiteness of the map to $G^{\mathrm{ad}}$ and the valuative criterion. By maximality it equals that compact group. Lifts in $B_\ell$ of the same adjoint elements differ from the images of the simply connected elements only by central factors. Commutators cancel the factors. By perfectness for large $\ell$ \cite[Theorem~3.4]{HL}, $B_\ell$ contains the image of $G^{\scov}(\Z_\ell)$.
+
+This image has bounded index in $K_\ell(P)$. The isogeny onto $P$ is finite \'etale at good primes of residue characteristic prime to its degree, hence covers the first congruence subgroup by lifting at the identity. The residual cokernel injects into $H^1(\F_\ell,Z)$ for the finite central kernel $Z$, whose order bounds the size of that group by procyclicity. At the remaining primes use the fixed-prime argument in Proposition~\ref{prop:local}. Thus the required index bound follows. The common marked group in E1 still plays a role. Abstract maximality by itself does not identify the groups in different markings.
+
+\paragraph{A single trace-rank test.}
+There is another replacement for E2 when $G$ in E1 is reductive. Write $V$ for the number-field fiber of Lemma~\ref{lem:fiber} over its final field $F$. Let $a$ be the factorial of a Jordan bound for dimensions at most $n^2$, as in Proposition~\ref{prop:local}. Consider just the fixed tensor representation
+\[
+                W=(V\otimes V^\vee)^{\otimes a}.
+\]
+For the Galois action $\sigma_\ell$ on $W$ form the table
+\[
+              M_\ell(g,h)=\mathrm{tr}\big(\sigma_\ell(g^{-1}h)\big),
+              \qquad g,h\in\Gal(\bar F/F).
+\]
+Rank means the supremum of the ranks of finite submatrices. It suffices that for all large $\ell$ this table retain its characteristic-zero rank modulo $\ell$.
+
+Indeed let $A_W$ be the rational span algebra of $G$ on $W$, obtained by descent of the span over $\barq$. By E1 the span of the Galois matrices is $(A_W)_{\Q_\ell}$. The trace pairing on this algebra is nondegenerate. After extension to an algebraic closure, complete reducibility and the density theorem identify the algebra with the product of the matrix algebras of the distinct irreducible constituents. The trace weights are their positive multiplicities. Thus $M_\ell$ has rank $\dim A_W$, since the two arguments of the pairing each range over spanning sets.
+
+The residual table rank is bounded above by the dimension of the residual span. This span in turn lies in the reduction of the saturated lattice of $A_W$ in the integral endomorphisms of $W$. Rank retention forces equality of these spans. Therefore every linear equation on the residual matrices of $W$ holds on the geometric special fiber of $G$. To see this integrally, project the universal matrix of $W$ to the free quotient by the saturated lattice. Its coordinates vanish on the generic group and hence on its flat closure. This also handles linear equations chosen after reduction.
+
+Every use of E2 in Proposition~\ref{prop:local} is a linear test on this tensor representation. Indeed, each entry of $\Ad(g)$ on $\frg$ is a linear combination of the entries of conjugation on $\mathrm{End}(V)$. For the two-variable test with one argument fixed, the degree in these entries is at most $a$. Lower degrees can be padded using the coefficient $1$ from conjugation of the identity matrix followed by its first diagonal coordinate. Thus the same proof applies. This implication makes no claim that trace-rank retention has been proved. The trace argument would lose the radical for a general nonreductive group.
+
+\section{The joint image outside finite sets}\label{sec:tail}
+
+There is a distinction between equality of individual projections and equality of their joint image. The following finite quotient detects the latter for \emph{all} open subgroups of a fixed image. For a subgroup $C$ write $C^{T}$ for its projection onto the product outside a finite set $T$ of primes. Elements with finite support are those equal to the identity outside a finite set.
+
+\begin{proposition}\label{prop:tail}
+Let $\Gamma$ be a closed subgroup of a product of profinite groups, with an open subgroup that is a product of its projections. Define
+\[
+ N=\overline{\{\gamma\in\Gamma:\gamma\text{ has finite support}\}},
+ \qquad D=\Gamma/N .
+\]
+Then $D$ is finite. For every open subgroup $C\subseteq\Gamma$, write $D_C$ for its image in $D$. For all sufficiently large finite sets $T$,
+\[
+ [\Gamma^{T}:C^{T}]=[D:D_C].
+\]
+For two open subgroups $C,C'$ one has $C^{T}\subseteq (C')^{T}$ for some finite $T$ if and only if $D_C\subseteq D_{C'}$.
+\end{proposition}
+\begin{proof}
+Finite-support elements form a normal subgroup. They are dense in the given open product, so $N$ is open. Write $N_T$ for the kernel of $\Gamma\to\Gamma^T$. The union of the $N_T$ is dense in $N$. Since $C$ is open, $CN$ is the union of the subgroups $CN_T$. Compactness and directedness give $CN=CN_T$ for every $T$ containing some finite $T_0(C)$. These are the inverse images of $D_C$ and $C^T$, respectively. The assertions follow by using a common set for the two subgroups.
+\end{proof}
+
+For every open $C$, the closure of its finite-support elements is $C\cap N$, since $C$ is open. Hence the intrinsic quotient for $C$ identifies with $D_C$.
+
+In particular $\Gamma^T$ is the full product of its projections for some $T$ if and only if $D=1$. Indeed, if $D=1$, take $C$ to be the open product in Proposition~\ref{prop:tail}. Conversely, if $\Gamma^T$ is a product, its dense finite-support subgroup lifts to finite-support elements of $\Gamma$ because $T$ is finite. Thus the compact image of $N$ is all of $\Gamma^T$, and $N$ also contains the kernel of projection.
+
+For Galois images, Serre's independence field \cite[Theorem~$1'$]{Serre} uses the closed subgroup generated by elements supported at \emph{one} coordinate. Here we allow arbitrary finite support. Write $K_\ell^{\mathrm{rep}}$ for the fixed field of the kernel of the representation at $\ell$. The field defined by $D$ is precisely
+\[
+       K_{\mathrm{cof}}=\bigcap_{T\ \mathrm{finite}}
+                  \left(\mathop{\prod}_{\ell\notin T} K_\ell^{\mathrm{rep}}\right)
+\]
+where the product denotes compositum. This is the Galois correspondence for the closure of the union of the $N_T$. It is the smallest finite extension over which the family is independent outside some finite set. Indeed the image $C$ over any fixed finite extension is open and its intrinsic quotient is $D_C$. It becomes independent away from finitely many primes precisely when $D_C=1$, equivalently when that extension contains $K_{\mathrm{cof}}$.
+
+\begin{corollary}\label{cor:tail}
+In Theorem~\ref{thm:CK}, the finite group $D$ for the family detects equality of the joint image away from finitely many primes at every point satisfying (i). Such equality holds precisely when the point surjects onto $D$. One can enforce it together with the finite tests of Corollary~\ref{cor:joint} on a Zariski dense set of closed points.
+\end{corollary}
+\begin{proof}
+The generic fiber has almost independent representations by \cite{GP} and the joint construction of Lemma~\ref{lem:fiber}. The function-field image is $\Gamma$ by normality. Apply the proposition and include $D$ in the prescribed finite quotient in Corollary~\ref{cor:joint}.
+\end{proof}
+The omitted finite set can depend on the point. Even equality of every separate projection cannot replace the joint test. For example, in a countable product of copies of $\Z/2$, take the subgroup of sequences alternating two constant values. Its diagonal subgroup has every individual projection full but index two on every cofinite set of coordinates.
+
+\section{Application to Serre's adelic conjecture}\label{sec:Serre}
+
+We give a separate reduction for the \emph{absolute} question. Here use only the following number-field statement, in place of (E).
+
+\paragraph{Hypothesis (J).}
+For finite sums of smooth projective cohomologies over number fields, in the Betti marking, the simultaneous image is commensurable with the image of a compact open subgroup under the Hodge-maximal cover of the Mumford--Tate group. We allow any finite extension. This is part of the earlier assertion of OpenAI \cite{Archive}. In particular at every prime the connected algebraic closure is the Mumford--Tate group, since a central isogeny induces an open map on local points in characteristic zero.
+
+\begin{theorem}[Prescribed embedding]\label{thm:Serre}
+Assume (J). Let $K\subset\C$ be finitely generated over $\Q$, and let $V$ be a finite sum of smooth projective cohomologies over $K$. In the given marking write $\Gamma$ for the adelic Galois image, $M$ for the Mumford--Tate group and $f:M^\sharp\to M$ for its Hodge-maximal cover. The following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $L(\Gamma_r)=M_{\Q_r}$ for one prime $r$.
+\item $\Gamma$ is commensurable with $f(U)$ for a compact open $U\subset M^\sharp(\A)$.
+\end{enumerate}
+When $V$ is Hodge-maximal, (i) therefore implies adelic openness after a finite extension, and over $K$ itself if the original image is contained in $M(\A)$.
+\end{theorem}
+\begin{proof}
+The projection argument for (J) gives (ii) to (i). For the converse spread out over a smooth geometrically connected model $S$ of $K$ over its number field of constants. Use (i) and Hilbert irreducibility as in Lemma~\ref{lem:fiber} to obtain a closed point $s$ with full $r$-adic projection. By (J) its Mumford--Tate group is precisely $M$, by descent of equality in the common Betti marking. For every algebraic point $y$ its Galois image projects into the generic image after path transport. Thus by (J) its Mumford--Tate group is contained in $M$, using just the prime $r$.
+
+We detail the marking issue. On the universal cover of $S(\C)$ trivialize the Betti system by paths. At every lift of an algebraic point the Hodge homomorphism lands in $M$ by the preceding inclusion. Algebraic points are analytically dense by local \'etale coordinates over the algebraic numbers, so the same holds everywhere by continuity of the Hodge decompositions. The complex Hodge cocharacters are conjugate inside $M$. Indeed their differentials are semisimple with one fixed weight list. In a maximal torus only finitely many cocharacters have this list because the representation is faithful. The corresponding semisimple adjoint orbits are closed and disjoint, hence a continuous path stays in one orbit. Thus the cover for $s$ is $f$, including its rational structure by the cocharacter lattice criterion.
+
+The fiber image $C$ is commensurable with $f(U)$ by (J). For almost all $\ell$ this product uses the integral image of the cover. Its index in $K_\ell(M)$ is bounded by the degree of $f$, by the central isogeny argument of Section~\ref{sec:larsen}. At other primes shrink the local factors if necessary to get open subgroups of $K_\ell(M)$. Lemma~\ref{lem:geom} puts an open subgroup of $\Delta$ in $\prod K_\ell(M^{\der})$. The finite permutation argument of Theorem~\ref{thm:CK} now shows that its intersection with $f(U)$ is open. Commensurability gives the same for $C$. Since $\Delta C$ has finite index in $\Gamma$, the fiber image $C$ is open in $\Gamma$. This gives (ii). Finally $\Gamma\cap f(U)$ corresponds to a finite extension. If $f$ is the identity and $\Gamma\subset M(\A)$, this intersection is already open in $M(\A)$.
+\end{proof}
+
+\paragraph{Computing the finite quotient.}
+Under Theorem~\ref{thm:Serre}(i) suppose $\Gamma\subseteq M(\A)$. Let $A$ denote the algebraic fundamental group of $M$ modulo the subgroup generated by all Galois conjugates of the Hodge cocharacter class, retaining torsion before taking the quotient. At good primes outside a finite set $\Sigma$, put
+\[
+ T_\ell=K_\ell(M)/f(K_\ell(M^\sharp))
+       \simeq A/(\ell\theta_\ell-1)A ,
+\]
+where $\theta_\ell$ is arithmetic Frobenius. Use integral models outside $\Sigma$. The formula follows from the unramified torus calculation in Lemma~2 of the \href{https://github.com/skyvegetable666/serre-adelic-mumford-tate/blob/main/main.pdf}{companion note}. Normality follows from the central boundary homomorphism. Enlarge $\Sigma$ so $\Gamma$ contains the full product of the integral cover images away from $\Sigma$, with identity inserted on $\Sigma$. This follows from (ii) by openness of the intersection in the product. Let $D_0$ be the image of $\Gamma$ in $\prod_{\ell\notin\Sigma}T_\ell$. Then
+\[
+              D\simeq D_0/(D_0\cap\bigoplus_{\ell\notin\Sigma}T_\ell).
+\]
+Indeed $D_0$ is finite by commensurability. If an element has finitely supported boundary, multiply it by a tuple in the indicated product of cover images to make it finitely supported. That product belongs to $N$ by density of its finite-support elements. Conversely the displayed denominator is closed in $D_0$, proving the assertion by continuity.
+
+In particular $K_{\mathrm{cof}}/K$ is abelian of exponent dividing $\exp A$. When $A=0$ it is trivial. There can still be relations at the exceptional primes. The calculation concerns the original image in $M(\A)$, without first making an extension to kill the boundary classes.
+
+\section{Inputs, related results and scope}\label{sec:sources}
+
+\paragraph{Archive.}
+Use revision \texttt{d8a83e95f278} of \cite{Archive}. For (E) start at \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Proofs/PeriodComparison.lean\#L563-L568}{\texttt{E.Qualitative.assembled}}. Follow
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/GeoDefs.lean\#L21-L32}{\texttt{GeometricTheorem.conclusion}} to
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/BaseDefs.lean\#L119-L124}{\texttt{Conclusion.common}} and \texttt{equations}. The fields
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/BaseDefs.lean\#L43-L51}{\texttt{IsMonodromy.padic}} and
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/BaseDefs.lean\#L85-L110}{\texttt{EquationsCert.residual}} give exactly the direction needed, the latter even as ideal membership. We assume applicability to the marked systems at the number-field fibers, including their joint realizations after finite extensions. The geometric bridge uses \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/Realization/Actual.lean\#L84-L117}{\texttt{ActualSystems}} and the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/EtGeo.lean\#L41-L51}{\'etale category}. Theorem~\ref{thm:CK} needs neither Theorem J nor a Mumford--Tate identification.
+
+For (J) see the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Proofs/PeriodComparison.lean\#L880-L910}{assembled results} and the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/J/UniqueDefs.lean\#L51-L91}{intrinsic formulation}. The separate \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/Spec/Claim.lean\#L95-L116}{specialization statement} distinguishes very general embeddings from prescribed ones. Theorem~\ref{thm:Serre} retains rational equality at the prescribed embedding. For a proposed independent source of this extra assertion see Henriksson \cite[Theorem~25]{Hen}, with its own explicit inputs. In particular the number-field assertion alone has not been used to infer equality of Mumford--Tate groups at arbitrary embeddings.
+
+\paragraph{Relation to earlier work.}
+Cadoret--Kret \cite{CK} treat abelian-type Shimura varieties and describe the motivic question. Cadoret--Moonen \cite{CM} apply related ideas to the adelic conjecture. Goel \cite{Pure,Mixed} proposes uniform index bounds for the full local groups under recent comparison results. Such bounds in a common rational group would imply the local control needed here. Our argument uses only the indicated number-field equations and treats the nilpotent quotient separately. The absolute statement uses the earlier number-field assertion (J) directly. The internal archive declarations and their interpretation have not been independently certified here. No priority or unconditional claim is made. This note was developed with AI assistance.
+
+\begin{thebibliography}{99}
+\bibitem{CK} A. Cadoret and A. Kret. \href{https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf}{Galois-generic points on Shimura varieties}. See \S\S3.1--3.3.
+\bibitem{CM} A. Cadoret and B. Moonen. \href{https://arxiv.org/abs/1508.06426}{Integral and adelic aspects of the Mumford--Tate conjecture}. See Conjecture 2.5.
+\bibitem{Weil} P. Deligne. \href{https://numdam.org/articles/10.1007/BF02684373/}{La conjecture de Weil I}. Publ. Math. IH\'ES 43 (1974).
+\bibitem{GP} W. Gajda and S. Petersen. \href{https://arxiv.org/abs/1103.2893}{Independence of $\ell$-adic Galois representations over function fields}.
+\bibitem{Pure} D. Goel. \href{https://github.com/david44hello/paper_integral-mumford-tate-arithmetic-brauer-groups/blob/7b6b4bf51b87889f38aa623505723f73c1c6addf/paper/integral_mumford_tate_arithmetic_brauer_groups_v3.tex\#L869-L1012}{The integral Mumford--Tate conjecture holds across all primes, arithmetic Brauer groups are finite}. Preprint, v3.
+\bibitem{Mixed} D. Goel. \href{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/blob/c9be9f38715cc2fa10a478012118efa5591d67e1/integral_mumford_tate_mixed_motives_v5.tex\#L82-L101}{Integral Mumford--Tate conjecture proven for mixed motives}. Preprint, v5.
+\bibitem{Hen} A. Henriksson. \href{https://hexagonmath.org/pdf/2612.10554v1\#page=30}{Frobenius Classes and the Generalized Sato--Tate Conjecture}. Preprint, \S5.
+\bibitem{HL} C.-Y. Hui and M. Larsen. \href{https://arxiv.org/abs/1312.3812}{Adelic openness without the Mumford--Tate conjecture}.
+\bibitem{HLmax} C.-Y. Hui and M. Larsen. \href{https://arxiv.org/abs/1707.07366}{Maximality of Galois actions for abelian and hyper-K\"ahler varieties}.
+\bibitem{Larsen} M. Larsen. \href{https://arxiv.org/abs/0905.2149}{$p$-adic Nori theory}. See also \href{https://msp.org/ant/2010/4-8/ant-v4-n8-p02-s.pdf}{Exponential generation and largeness for compact $p$-adic Lie groups}.
+\bibitem{Serre} J.-P. Serre. \href{https://arxiv.org/pdf/1006.2442\#page=4}{Un crit\`ere d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques}. Comment. Math. Helv. 88 (2013).
+\bibitem{Archive} OpenAI. \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence}{Arithmetic tensor geometry, periods and transcendence}. Family 382. See the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md}{Comparator scope}.
+\end{thebibliography}
+\end{document}
