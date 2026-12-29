@@ -83,4 +83,8 @@ $$
 1. 在一个素数处，连通代数单值群等于该嵌入的 Mumford–Tate 群。
 2. 联合像与 Hodge 极大覆盖下某个紧开子群的像可公度，即交集在双方中都有有限指数。
 
-固定嵌入处的等式仍需证明。[源码中的特化声明](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/Spec/Claim.lean#L95-L116)区分所有嵌入上的包含和非常一般嵌入上的等式。若另采用 [Henriksson 定理 25](https://hexagonmath.org/pdf/2612.10554v1#page=30)，也要承接其额外假设。Hodge 极大且原像已包含于 Mumford–Tate 群的有限 adelic 点时，第二条恰给出原域上的开性。
+从数域版本推广到给定嵌入还需要论证。[源码中的特化声明](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/Spec/Claim.lean#L95-L116)区分所有嵌入上的包含和非常一般嵌入上的等式。若另采用 [Henriksson 定理 25](https://hexagonmath.org/pdf/2612.10554v1#page=30)，也要承接其额外假设。
+
+[指定嵌入附录](prescribed-embedding.md)给出了一个直接推导，使用定理 J 和 OpenAI 单值群论文的算术回返、滤过比较与轨道指数定理。沿用 Henriksson 引理 26、命题 27 的方法，把定义该点 Mumford–Tate 群的有限组张量合成一个向量，先证明在趋近该点的代数纤维上它仍是 Hodge 向量。再用 Cattani–Deligne–Kaplan 的代数性定理和点在代数数域上的一般性，推出这些张量在整个局部系统的万有覆盖上保持 Hodge 型。选取一个保留完整单素数像的数域纤维，即得第 1 条。附录保留了所有算术输入，没有独立核验这些定理。
+
+Hodge 极大且原像已包含于 Mumford–Tate 群的有限 adelic 点时，第二条恰给出原域上的开性。

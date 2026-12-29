@@ -8,7 +8,7 @@
 
 ## Specialization and the Cadoret–Kret question
 
-[Adelic Galois genericity from one prime, 11 pages](specialization.pdf) · [LaTeX](specialization.tex) · [中文推导](specialization-zh.md) · [Finite checks](check_specialization.py)
+[Adelic Galois genericity from one prime, 11 pages](specialization.pdf) · [LaTeX](specialization.tex) · [中文推导](specialization-zh.md) · [Prescribed embeddings](prescribed-embedding.md) · [Finite checks](check_specialization.py)
 
 Take a smooth projective family over a smooth geometrically connected variety over a finitely generated field of characteristic zero. Let $\Gamma$ be its simultaneous Galois image in one cohomological degree, and let $C$ be the image at any scheme point. Write $L$ for connected algebraic monodromy. Under the two number-field hypotheses E1 and E2 of the specialization paper, Theorem 1 proves
 
@@ -19,7 +19,7 @@ $$
 
 This covers the prediction in [Cadoret–Kret, §3.3.2.1](https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf#page=6) and also treats complements of relative strict normal crossings divisors. The proof uses a common rational algebraic group and fixed-degree residual equations at one number-field specialization. These are explicit assumptions drawn from [Theorem E](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MumfordTate/E/BaseDefs.lean#L85-L124). The relative theorem does not assume Theorem J. Section 5 gives alternatives to E2 in the reductive case via Larsen maximality or one fixed tensor trace table. Neither alternative proves the required input.
 
-Proposition 7 gives a finite quotient that detects equality of the **joint** images after omitting finitely many primes. In a separate application, Theorem 9 assumes the number-field result J and reduces the absolute adelic statement to rational comparison at one prime for the prescribed embedding.
+Proposition 7 gives a finite quotient that detects equality of the **joint** images after omitting finitely many primes. In a separate application, Theorem 9 assumes the number-field result J and reduces the absolute adelic statement to rational comparison at one prime for the prescribed embedding. The [supplement](prescribed-embedding.md) supplies that comparison under the arithmetic return, flag comparison and orbit-index statements of the monodromy paper, following Henriksson’s Hodge persistence argument.
 
 ## The absolute image and the cover
 
