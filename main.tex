@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,enumitem,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18324C}
+\definecolor{sea}{HTML}{016C69}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Research draft},pdftitle={The adelic Mumford--Tate image and the Hodge-maximal cover}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}The adelic Mumford--Tate image}
+\fancyhead[R]{\small\color{sea}Conditional research note}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=4pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A_f}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\GQ}{\Gal(\overline{\Q}/\Q)}
+\newcommand{\gsharp}{G^\sharp}
+\newcommand{\ksharp}{K^\sharp}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\zhat}{\widehat{\Z}}
+\newcommand{\barq}{\overline{\Q}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{sea} CONDITIONAL RESEARCH NOTE \quad / \quad 29 DECEMBER 2026}\par
+\vspace{10pt}
+{\LARGE\bfseries\color{navy} The adelic Mumford--Tate image\\[3pt] and the Hodge-maximal cover\par}
+\end{center}
+\begin{abstract}
+For a fixed geometric system we give a local-to-global implication from bounded local indices and comparison of the defining Hodge tensors. After a single finite extension, its adelic image is open in the integral image of the Hodge-maximal cover. We compute the exact quotient at all sufficiently large primes and the density of each quotient type. This gives conditional deductions of Serre's adelic conjecture and Lin's non-Hodge-maximal variant. We also give a criterion for mixed motives under an additional input on the unipotent radical. We specify the recent, independently unverified inputs separately. No assertion of unconditional resolution or priority is intended.
+\end{abstract}
+
+\section{The image to be determined}
+
+Let $k\subset\C$ be finitely generated over $\Q$. Start with a finite direct sum $V$ of Betti cohomology groups of smooth projective varieties over $k$, in possibly different degrees. Fix a full lattice, and write
+\[
+ G=\MT(V),\qquad \Pi=\pi_1(G),\qquad
+ B=\Z[\GQ][\mu]\subseteq\Pi,\qquad A=\Pi/B .
+\]
+Here $G$ is connected reductive. We use the algebraic fundamental group, the geometric cocharacter lattice of a maximal torus modulo the coroot lattice, with its full torsion. The Hodge cocharacter $\mu$ acts by $z^{-a}$ on type $(a,b)$. Weyl conjugacy leaves $[\mu]$ unchanged. We identify the Betti and \'etale spaces by comparison, and write $\Gamma_L$ for the simultaneous Galois image over a finite extension $L/k$.
+
+The group $A$ is finite. Indeed, the kernel of $\Pi\to X_*(G^{\ab})$ is finite and the conjugates of $\mu$ span the cocharacter space of $G^{\ab}$ rationally. Otherwise a proper rational subtorus would contain the projected Hodge map, contradicting minimality of $G$. Write
+\[
+                f:\gsharp\longrightarrow G
+\]
+for the connected central isogeny with image $B$ on fundamental groups. It is obtained by replacing the geometric cocharacter lattice by the preimage of $B$ and keeping the coroots. The lattice is Galois stable and the construction descends, including for inner forms since inner automorphisms lift through the adjoint group. Equivalently one can use the construction in Lemma~\ref{lem:cover}. This is the cover of \cite[\S5.2.5]{Lin}. The Hodge map lifts, since both complex cocharacters lift uniquely and their lifts are interchanged by conjugation. The lift is Hodge-maximal.
+
+At good primes set
+\[
+ K_\ell=\cG(\Z_\ell),\qquad
+ \ksharp_\ell=f(\cG^\sharp(\Z_\ell))\subseteq K_\ell .
+\]
+Use reductive models outside a finite set. At the other primes take compact open subgroups in the covering group with image in the chosen lattice stabilizer. Let $K^\sharp=\prod_\ell\ksharp_\ell$ denote the product of the images. These choices change the product only up to commensurability. An open subgroup of $K^\sharp$ is understood in its subspace topology.
+
+\subsection*{Hypotheses}
+We isolate two inputs for finite sums as above, also for their specializations and after finite extensions. Over function fields the proof uses common containment and rational comparison at one auxiliary prime. The local bound is used over number fields.
+\begin{enumerate}[label=\textbf{(\Roman*)}]
+\item\label{integral} After a common finite extension the images lie in the integral stabilizers of $G$ and $[K_\ell:\Gamma_{L,\ell}]$ is bounded independently of $\ell$. At a bad prime $K_\ell$ here denotes the lattice stabilizer in $G(\Q_\ell)$. A further fixed finite extension multiplies the bound by at most its degree.
+\item\label{period} Over number fields, choose rational Hodge tensors cutting out $G$. Their complex Betti--de Rham values have algebraic coordinates. After one finite extension containing these coordinates, for all sufficiently large $\ell$ and every embedding into $\barq_\ell$ the marked \'etale tensors have those same de Rham values, with the coefficients transported by the embedding, under a filtered, Galois-equivariant $B_{\dR}$ comparison.
+\end{enumerate}
+For each number-field system there is good reduction outside a fixed set, and the realizations are crystalline above all sufficiently large coefficient primes. We use the ordinary comparison, specialization and independence theorems for geometric cohomology. Section~\ref{sources} identifies the extra assertions in recent sources on which the proposed application relies.
+
+\begin{theorem}[Adelic image]\label{main}
+Assume \ref{integral} and \ref{period}. There is one finite extension $L/k$ for which $\Gamma_L$ is contained and open in $K^\sharp$. For each finite extension $L'/L$, including $L$ itself, outside a finite set of primes depending on $L'$,
+\begin{equation}\label{eq:answer}
+ \Gamma_{L',\ell}=\ksharp_\ell,\qquad
+ K_\ell/\Gamma_{L',\ell}\simeq A/(\ell\theta_\ell-1)A .
+\end{equation}
+Here $\theta_\ell$ is arithmetic Frobenius on $A$ and the last isomorphism is abstract. The adelic image over $L$ is open in $G(\A)$ if and only if $B=\Pi$. When $B=\Pi$ and the original image lies in $G(\A)$, it is already open over $k$.
+\end{theorem}
+
+The condition $B=\Pi$ is Hodge maximality \cite[\S2.3]{CM}. Thus the positive implication gives the full scope of \cite[Conjecture 2.5]{CM} after the passage to smooth proper cohomology and twists in Section~\ref{quot}. For connected algebraic monodromy the original containment follows from \ref{integral} by taking Zariski closures. Over a number field the assertion for arbitrary $B$ gives \cite[Conjecture 5.2.8]{Lin}. It is an assertion about the image under $f$. It does not require the construction of a motive lifting the given motive.
+
+\paragraph{What the local index bound leaves open.}
+The square of the cyclotomic character misses half the units at each odd prime over $\Q$. Products of bounded local indices may have infinite index. In the proof, Wintenberger's computation identifies the local subgroup generated by inertia modulo the simply connected derived image. Global reciprocity then permits a single finite extension to handle the remaining quotients. This last step also gives equality in \eqref{eq:answer} when the local indices are greater than one.
+
+\section{Two computations in the same quotient}
+
+Choose a central extension $1\to Z\to H\to G\to 1$ with $Z$ a quasi-trivial torus and $H^{\der}=G^{\scov}$. One construction embeds the finite kernel of $G^{\scov}\times Z(G)^\circ\to G$ in a quasi-trivial torus and pushes out. On geometric character groups the embedding comes from a surjection of a permutation lattice. Put $S=H/H^{\der}$ and $P=G/G^{\der}$. There are exact sequences
+\begin{equation}\label{eq:z}
+ 0\longrightarrow X_*(Z)\longrightarrow X_*(S)
+    \longrightarrow\Pi\longrightarrow0,\qquad
+ Z\longrightarrow S\longrightarrow P\longrightarrow1 .
+\end{equation}
+For the first, lift a maximal torus to $H$ and divide its cocharacter sequence by the matching coroot lattices. The intersection of the cocharacters of $Z$ with the coroot lattice is zero because $Z\cap H^{\der}$ is finite. The map $Z\to S$ can have finite kernel.
+
+Spread out the groups and maps away from finitely many primes. For $O=\Z_\ell$ at a remaining prime and $D_\ell=\im(G^{\scov}(O)\to G(O))$ one has
+\begin{equation}\label{eq:ab}
+ K_\ell/D_\ell \simeq S(O)/\im Z(O).
+\end{equation}
+Indeed both $H(O)\to G(O)$ and $H(O)\to S(O)$ are onto by Lang's theorem on the connected special-fiber kernels and smooth lifting. Lift an element of $G(O)$ to $H(O)$ and read its class in $S(O)/\im Z(O)$. The kernel consists precisely of the images of elements which can be multiplied by an element of $Z(O)$ into $H^{\der}(O)$.
+
+\begin{lemma}\label{lem:cover}
+Let $S^\sharp\to S$ have cocharacter lattice the preimage of $B$ in $X_*(S)$. Under \eqref{eq:ab} the image of $\ksharp_\ell$ is $\im S^\sharp(O)/\im Z(O)$ and $\ksharp_\ell$ contains $D_\ell$. In particular
+\[
+ K_\ell/\ksharp_\ell\simeq A/(\ell\theta_\ell-1)A .
+\]
+\end{lemma}
+\begin{proof}
+Form $H^\sharp=H\times_S S^\sharp$. It is connected with simply connected derived group $G^{\scov}$, since its projection onto $S^\sharp$ has that connected semisimple kernel. The map $Z\to S$ factors through $S^\sharp$ by the lattice construction. Its graph with $Z\hookrightarrow H$ embeds $Z$ centrally into $H^\sharp$. The quotient $H^\sharp/Z$ maps to $G$ by a central isogeny. Applying \eqref{eq:z} gives the required lattice $B$, so it realizes $\gsharp$. Applying \eqref{eq:ab} upstairs and downstairs proves the first assertions.
+
+The isogeny of tori is an isomorphism on principal units at all sufficiently large primes, by \'etaleness at the identity. For an unramified torus $T$ with lattice $Y$,
+\[
+ T(\F_\ell)\simeq Y/(\ell\theta_\ell-1)Y .
+\]
+Indeed after choosing compatible roots of unity of orders prime to $\ell$, take Frobenius invariants in $Y\otimes(\Q/\Z)_{\ell'}$. The endomorphism $\ell\theta_\ell-1$ is invertible over $\Q$ and over $\Z_\ell$. Its kernel on $Y\otimes\Q/\Z$ has order prime to $\ell$ and identifies with the indicated cokernel by the connecting map. The same choice works for both tori. Right exactness gives the formula since $X_*(S)/X_*(S^\sharp)=A$.
+\end{proof}
+
+\subsection*{Labeled cocharacters}
+
+Now take a number field $F$, enlarged so the defining tensors have de Rham coordinates in $F$, the images lie in $G$, and the action on $\Pi$ splits over $F$. At $v\mid\ell$ denote the Hodge--Tate cocharacter by $\lambda_v$ with cyclotomic weight $1$. Its class $b_v$ in $\Pi$ is invariant over $F_v$. Indeed the Hodge--Tate grading is tensor functorial and semilinearly stable, so coefficient conjugation acts on the cocharacter by an inner conjugation from the representation. A cocharacter over $\C_\ell$ is conjugate to one over $\barq_\ell$.
+
+\begin{lemma}\label{lem:period}
+Under \ref{period}, for all sufficiently large $\ell$,
+\begin{equation}\label{eq:B}
+             \sum_{v\mid\ell}\Z[\theta_\ell]\, b_v=B .
+\end{equation}
+Here $\theta_\ell$ also denotes arithmetic Frobenius on $\Pi$.
+\end{lemma}
+\begin{proof}
+Choose an algebraic isomorphism carrying the Betti tensors to their de Rham values. It exists over $\barq$ since the isomorphism scheme has the complex comparison point and is of finite type. Its geometric points form a right $G$-torsor. Pull back the de Rham filtration through this point. Over $\C$ it is in the $G$-orbit of the filtration of $\mu$ with index $a$ corresponding to weight $-a$. This orbit statement descends to $\barq$ since it is a geometric flag orbit and one can test nonemptiness of the transporter after extension of algebraically closed fields.
+
+Fix $\iota:\barq\hookrightarrow\barq_\ell$. At an embedding $\tau=\iota\sigma|_F$, $\sigma\in\GQ$, the resulting filtration has type $\iota\sigma\mu$. The local comparison and the transported algebraic point differ over $B_{\dR}$ by an element of $G$, by \ref{period}. Thus they agree on every invariant tensor. In detail, a rational representation of $G$ is a direct summand of a sum of mixed tensor powers of $V$ by faithfulness and reductivity. The corresponding invariant projectors transport identically, so the filtration computed on these summands is the de Rham filtered fiber functor on $\mathrm{Rep}(G)$. Exactness and strictness of de Rham comparison give this assertion on each summand. The tensor Hodge--Tate comparison identifies the associated graded after extension to $\C_\ell$ with the Hodge--Tate grading. Forgetting the grading gives a tensor isomorphism, hence after choosing splittings an element of $G(\C_\ell)$ conjugating the cocharacters. This uses the graded comparison on all summands. The weight list on $V$ alone need not suffice.
+
+Consequently the class at $\tau$ equals $\iota\sigma[\mu]$ in the marked fundamental group. All embeddings occur as $\sigma$ varies, and conjugates of the chosen embedding at a fixed $v$ give its local Galois orbit. The latter is generated by Frobenius at an unramified prime. This proves \eqref{eq:B}.
+\end{proof}
+
+\subsection*{The local inertia calculation}
+
+We include the argument to specify the integral subgroup. The calculation of abelianized inertia by fundamental classes is due to Wintenberger \cite[\S\S1.3, 2.1--2.4]{W02}. The torsion in \eqref{eq:z} on the right is essential.
+
+\begin{proposition}\label{prop:inertia}
+At all sufficiently large $\ell$, if \eqref{eq:B} holds, then
+\[
+       \langle D_\ell,\rho_\ell(I_v)\ (v\mid\ell)\rangle
+                   =\ksharp_\ell .
+\]
+\end{proposition}
+\begin{proof}
+Write $L=F_v$, an unramified extension of $\Q_\ell$, and $T_v=\mathrm{Res}_{L/\Q_\ell}\Gm$. By \eqref{eq:z}, lift $b_v$ to $s_v\in X_*(S)$ invariant over $L$. Indeed $H^1(L,X_*(Z))=0$ by the permutation lattice property and Shapiro's lemma. Send the basis cocharacter at the chosen embedding of $T_v$ to $s_v$ and the others to its conjugates. The resulting map $u_v:T_v\to S$ extends over $O$ by unramified descent.
+
+Let $\chi_v$ be a Lubin--Tate character with image $O_L^\times$ on inertia and Hodge--Tate cocharacter the indicated basis vector, and put $\eta=u_v\chi_v$ \cite[Appendix B]{Conrad}. The projections of $\rho_\ell$ and $\eta$ to $P$ agree on inertia. Their quotient is crystalline of zero cocharacter. For clarity, Wintenberger's semistable lifting criterion \cite[Theorem 6.2(2)]{Conrad} applied to each multiplication map $[m]$ on $P$ lifts this quotient on inertia through every $[m]$. The image of each lift is compact, hence contained in the maximal compact subgroup of the local torus. The intersection of all power subgroups of this profinite abelian group is trivial by passing to finite quotients.
+
+The pair $(\rho_\ell,\eta)$ on inertia therefore takes values in $H_0=G\times_P S$. The projection to $S$ has connected kernel $G^{\der}$. The map
+\[
+ H\longrightarrow H_0,\qquad h\longmapsto(h\bmod Z,h\bmod H^{\der})
+\]
+is a central isogeny, as is seen on the kernels over $S$. The pair is crystalline on inertia by testing the faithful direct sum. Its cocharacter $(\lambda_v,s_v)$ lifts to $H$. First lift $\lambda_v$ through the torus kernel of $H\to G$ over $\C_\ell$. Its $S$-coordinate and $s_v$ differ by an integral cocharacter from $Z$ by \eqref{eq:z}, so one can correct the lift. Wintenberger's criterion provides a continuous lift of the pair on inertia to $H(\Q_\ell)$. It is integral by finiteness of the isogeny in good models and the valuative criterion. It follows from \eqref{eq:ab} that inertia has precisely the image of $u_v(T_v(O))$ modulo $Z(O)$.
+
+The combined morphism $Z\times\prod_{v\mid\ell} T_v\to S$ factors through $S^\sharp$ and surjects onto its geometric cocharacter lattice by \eqref{eq:B}. Thus the map to $S^\sharp$ is a smooth surjection with torus kernel in unramified models, as is clear after splitting. It is onto on $O$-points by Lang's theorem and smooth lifting. Lemma~\ref{lem:cover} now gives the result.
+\end{proof}
+
+\section{One field for all primes}\label{global}
+
+\begin{proof}[Proof of Theorem~\ref{main} over number fields]
+Over a fixed $F$ as in Lemma~\ref{lem:period}, $\Gamma_{F,\ell}$ contains $D_\ell$ for all sufficiently large primes. To see this let $c$ bound the indices of \ref{integral} and restrict the coset action to $G^{\scov}(\Z_\ell)$. For $\ell>c$ its pro-$\ell$ congruence kernel acts trivially. The finite group $G^{\scov}(\F_\ell)$ is generated by unipotent elements of $\ell$-power order by \cite{Steinberg}, since every connected reductive group over a finite field is quasi-split. They too act trivially. This proves the inclusion and works unchanged after any fixed finite extension with a new $c$.
+
+By Proposition~\ref{prop:inertia}, $\Gamma_{F,\ell}$ contains $\ksharp_\ell$ outside a fixed finite set. Its image modulo $\ksharp_\ell$ has order at most $|A|$ by Lemma~\ref{lem:cover}. It is unramified at $v\mid\ell$, and away from $\ell$ it is unramified outside the fixed bad places of the geometric system. These quotients therefore cut out only finitely many extensions of $F$. Indeed the local different exponents for extensions of bounded degree at the fixed bad places are bounded, and Hermite--Minkowski applies. Take their compositum. At the finitely many omitted coefficients, the integral image of the isogeny contains an open neighborhood of the identity by the local inverse function theorem. Intersecting with these compact opens requires only one further finite extension.
+
+Now apply almost independence over the resulting field. By Gajda--Petersen \cite[Theorem 1.1]{GP} there is a finite extension $L$ over which the simultaneous image is the product of its projections. To justify the joint use, write $V=\bigoplus_i H^{d_i}(X_i)$. Choose $b$ large so that the intervals $[d_i+b,d_i+2b]$ share an integer $q$. Put $s_i=q-d_i-b$. The sum is a direct summand of $H^q(Y)(b)$ with
+\[
+       Y=\coprod_i X_i\times(\mathbb P^1)^{s_i}
+                      \times\Gm^{b-s_i}
+\]
+by K\"unneth and the top cohomology of the added factors. This uses the separated finite-type case of \cite{GP}, as in \cite[\S3]{Mixed}. Independence passes to the summand.
+
+At all large primes the upper containment over $L$ was just proved. The lower containment persists by the coset argument and the inertia calculation, since $L/F$ is unramified at all places over sufficiently large primes. Equivalently one can repeat Lemma~\ref{lem:period} over $L$. At the remaining primes the projections are open by \ref{integral}. This proves openness in $K^\sharp$. Any further fixed finite extension gives a compact finite-index subgroup, hence an open one. An open subgroup of a product contains the entire product outside finitely many coordinates with identity inserted elsewhere. This proves \eqref{eq:answer}.
+
+If $A=0$, $\gsharp=G$ and the image is open in $G(\A)$. If $A\ne0$, take primes split completely in a finite Galois field trivializing the action on $A$ and containing the roots of unity of order $\exp(A)$. At every such large prime the quotient is $A$ itself, so the image is not open. Passing back through a finite extension preserves openness whenever the groups are contained in $G(\A)$, by compactness and finite index.
+\end{proof}
+
+\begin{corollary}[Distribution of the defect]\label{distribution}
+Let $E/\Q$ be as in the last paragraph, $m=\exp(A)$, and $D=\Gal(E/\Q)$. Let $\chi_m$ be the cyclotomic character modulo $m$. For any finite abelian group $C$, the natural density of primes with quotient in \eqref{eq:answer} isomorphic to $C$ is
+\[
+ \frac{1}{|D|}\#\{s\in D:\ A/(\chi_m(s)s-1)A\simeq C\}.
+\]
+\end{corollary}
+\begin{proof}
+The expression is constant on conjugacy classes. Apply Chebotarev. Take the trivial action for $A=0$.
+\end{proof}
+
+\section{Finitely generated fields}
+
+We explain both directions of the passage to a number field. A lower bound from specialization alone would not give the upper containment required by Lin's formulation.
+
+\begin{proof}[Proof of Theorem~\ref{main} in general]
+Make the extension of \ref{integral}. Spread out over a smooth geometrically connected variety $U$ over the number field of constants, shrinking so the families are smooth projective. The chosen lattice agrees locally with integral Betti cohomology modulo torsion away from finitely many primes by commensurability. By smooth proper base change, the arithmetic representation factors through $\pi_1^{\et}(U)$, and the map from the absolute Galois group of its function field is onto. Use a Betti path to compare the fiber at the given complex point with the closed fibers.
+
+First find a closed fiber with group $G$ and the same Hodge type. Topological monodromy fixes every rational $G$-invariant tensor, by containment at one prime and comparison. The tensor is of type $(0,0)$ at the chosen point. By the fixed-part theorem for polarizable variations it stays of that type along $U(\C)$ \cite[\S4.1]{Deligne}. For a sum of weights apply this on each weight component, retaining the components of weight zero. Hence every fiber's Hodge map lands in $G$ in the path marking. Its cocharacter type in $G$ is constant. Indeed its differential varies continuously along a path and is semisimple with fixed weight list in $V$. Only finitely many cocharacters in one maximal torus have that list because the weights span the rational character space. The corresponding semisimple adjoint orbits are closed, so the path stays in one orbit.
+
+Fix a prime $r$ and write $C$ for the compact arithmetic image there. Choose an open normal finitely generated pro-$r$ subgroup $N$ by taking a sufficiently deep congruence subgroup. Its Frattini subgroup $\Phi(N)$ is open and normal in $C$. Hilbert irreducibility applied to the cover with group $C/\Phi(N)$ gives a closed point $s$ with full image on this quotient. The compact fiber image intersects $N$ in a subgroup mapping onto $N/\Phi(N)$, hence contains $N$ and is all of $C$. Its Zariski closure is $G_{\Q_r}$ by \ref{integral}. The identity component of this closure is also the fiber's Mumford--Tate group over $\Q_r$, by applying \ref{integral} to the fiber. Thus the fiber has group $G$ and, by constancy, the same lattice $B$. This step only needs rational comparison and connectedness at $r$ once containment is known. See also the specialization argument in \cite[\S2.1]{Pure}.
+
+Extend the constants to a finite extension of the residue field of $s$ supplied by the number-field theorem. The point gives a section of the arithmetic fundamental group sequence. Its image $\Delta_s$ in the adelic representation is contained and open in $K^\sharp$. Write $\Delta$ for the geometric image. The full restricted image is $\Delta\Delta_s$.
+
+Choose a finite set $\Sigma$ outside which all models and the formula of Lemma~\ref{lem:cover} apply. The image of $\Delta$ in
+\[
+                 \prod_{\ell\notin\Sigma} K_\ell/\ksharp_\ell
+\]
+is a topologically finitely generated abelian group killed by $\exp(A)$. Indeed the geometric fundamental group has a dense finitely generated subgroup by complex comparison and the finite CW type of $U(\C)$. An abelian group with finitely many generators and bounded exponent is finite, and closure does not enlarge a finite subgroup. Thus the preimage of the identity under this projection is open in the restricted arithmetic image. At the finitely many primes in $\Sigma$ impose membership in $\ksharp_\ell$, an open condition. The resulting subgroup contains $\Delta_s$ and is contained in $K^\sharp$. It is therefore open in $K^\sharp$, and it is attained by a finite extension of the function field. This proves the assertion. The arguments with finite index and split primes in Section~\ref{global} still apply.
+\end{proof}
+
+\section{Quotients and the mixed case}\label{quot}
+
+\begin{lemma}\label{lem:quot}
+For a rational surjection $q:G\to R$ of connected reductive groups, give $R$ the projected Hodge cocharacter. The natural map $\gsharp\to R^\sharp$ is onto with connected kernel. In particular it maps integral points onto integral points at all sufficiently large primes.
+\end{lemma}
+\begin{proof}
+The image of $\pi_1(\gsharp)$ in $\pi_1(R)$ is precisely the lattice generated by the conjugates of $q\mu$. To see the factorization without a lifting assumption, divide $\gsharp$ by the identity component of the kernel of $qf$. The remaining map to $R$ is a connected central isogeny. The connected-kernel quotient is surjective on algebraic fundamental groups. Indeed a maximal torus maps onto a maximal torus with connected kernel for a surjection with connected kernel, by taking maximal tori compatibly, and one then divides by coroots. Thus the remaining isogeny has the lattice just computed and is $R^\sharp\to R$. For the last claim spread out the surjection with smooth connected kernel and apply Lang's theorem and smooth lifting.
+\end{proof}
+
+Consequently the assertion of Theorem~\ref{main} passes to every compatible rational tensor subquotient of the initial sum. The induced map on Mumford--Tate groups is onto by tensor generation. The product of the local images of $K^\sharp$ is the prescribed integral image on the target away from finitely many primes, by Lemma~\ref{lem:quot}. At the other primes the induced map on the covering groups is a submersion and has open image on open subgroups. One may shrink the finite set of local compact opens by passing to a further finite extension. The image of an open subgroup of $K^\sharp$ is open in its compact image, by finite index. These facts prove the same integral image assertion on the target. Its local quotient is computed using its own $A$ by Lemma~\ref{lem:cover}.
+
+In particular one can include the Tate object by adjoining $H^2(\mathbb P^1)$ and dualizing. For a smooth proper variety in characteristic zero, after separating components, use a smooth projective modification of degree one by Chow's lemma and resolution. Pullback is split by pushforward, compatibly for Betti and \'etale cohomology by duality and the projection formula. This proves the claimed smooth proper and twisted scope.
+
+\begin{corollary}[Mixed version, with additional inputs]\label{cor:mixed}
+Let $M$ be a rational mixed Nori motive over $k$. Put $H_M=\MT(M)$, $R=\MT(\gr^W M)$, $\pi:H_M\to R$, and $U_M=\ker\pi$. Assume the graded realization is a compatible tensor subquotient of the projective systems above, and that after a finite extension the image lies in $H_M(\A)$ with intersection open in $U_M(\A)$. Under \ref{integral} and \ref{period} the simultaneous image, after a further finite extension, is open in the integral image of
+\[
+             H_M\times_R R^\sharp\longrightarrow H_M .
+\]
+It is open in $H_M(\A)$ precisely when $\gr^W M$ is Hodge-maximal.
+\end{corollary}
+\begin{proof}
+Apply the reductive result to the graded object. The connected unipotent kernel is the unipotent radical since the graded pieces are polarizable. Take a rational Levi section, which spreads out away from finitely many primes. Thus at good primes the indicated integral image is the inverse image in $H_M(\Z_\ell)$ of $K^\sharp_{R,\ell}$. At bad primes take sufficiently small compact opens in $H_M(\Q_\ell)$ whose graded projection lands in $K^\sharp_{R,\ell}$ and which lie in the image of the displayed isogeny. Shrink the Galois group at these finitely many primes. At good primes integral containment follows from compactness outside a fixed finite set and the graded result. The resulting compact ambient product has projection containing the graded image as an open subgroup and kernel containing the unipotent intersection as an open subgroup. The ordinary index formula gives finite index in that product. The Galois image is closed, so it is open there. The projection $H_M(\A)\to R(\A)$ is open by the Levi decomposition, giving the converse as well.
+\end{proof}
+
+The additional inputs for this consequence of the theorem are the graded presentation used in \cite[\S3]{Mixed} and the simultaneous intersection result of \cite[Theorem 1.1(3)]{Mixed}. This addresses the reductive image question there conditionally. No unipotent assertion is required for Theorem~\ref{main}.
+
+\section{Which external statements are used?}\label{sources}
+
+\paragraph{Local images.}
+Input \ref{integral} is the uniform local-index assertion of Goel \cite[Theorem 1.1(1)]{Pure}. Its discussion separates the adelic assertion. One could instead use local openness, common containment, rational comparison for specialization and containment of $D_\ell$ for large primes, stable under a fixed finite extension. Indeed the bound enters the proof only to provide these facts. To see how Larsen maximality supplies the derived containment in good models, observe that the inverse image of the adjoint projection in the simply connected group lies in the integral model by finiteness, hence equals that model's integral points if maximal compact. Lifts of its elements in the original image differ from their projections only by central elements. Commutators remove that difference, and perfectness for large primes \cite[Theorem 3.4]{HL} gives $D_\ell$. Compare \cite{Canli} for the commutator statement.
+
+\paragraph{Period comparison.}
+Here is the precise proposed use of the internal declarations of \cite{Archive}. Fix one joint system with Betti and de Rham bases and let $P_\infty$ be the Betti-to-de Rham matrix. Let $T$ in the general linear group be cut out by all $\barq$-polynomial relations of its entries and inverse entries. Use the following geometric reading of the archive.
+\begin{enumerate}[label=(\alph*)]
+\item $T$ is a right torsor for $G_{\barq}$.
+\item For each coefficient prime and embedding of $\barq$ into $\barq_\ell$, a filtered Galois-equivariant comparison from the marked \'etale space to the de Rham space has matrix $P_\ell$ satisfying those same equations with the specified embedding of coefficients.
+\end{enumerate}
+Only sufficiently large primes are needed in (b). These statements imply \ref{period} directly. There are finitely many rational invariant tensors defining $G$, by tensor reconstruction for a reductive subgroup and Noetherianity. For any such tensor $t$, $P_\infty t$ equals $Qt$ for any point $Q\in T(\barq)$ by (a). Thus $w=P_\infty t$ is algebraic. The equation $Xt=w$ for the tensor action is polynomial in $X,X^{-1}$ over $\barq$, so $P_\ell t=\iota(w)$ by (b). One extension contains the entries for the finite list. This reasoning needs no assertion that every Hodge tensor is algebraic as a cycle.
+
+In \cite{Archive} start with the file \texttt{Proofs/PeriodComparison.lean}. From the declaration \texttt{ComparisonTheorem.assembled} take \texttt{conclusions} and then \texttt{ComparisonAt.native}. The fields \texttt{component\_torsor} and \texttt{pPeriod} in \texttt{MumfordTate/G/NativeDefs.lean} are the two statements above under the specified interpretation. The predicate \texttt{modelPoints} tests all equations in matrix and inverse entries. The field \texttt{ActualCell.padic} gives the inverse matrix in the de Rham-to-\'etale direction. Applicability to joint systems uses the geometric generators and closure. Independently, the formulation \texttt{LiteralTests.extension} with \texttt{LiteralInvariant.periods} records agreement for individual Hodge vectors. The source map accompanying this note gives line references.
+
+The argument needs a filtered comparison satisfying the equations. It does not require a uniqueness theorem comparing different constructions of period isomorphisms. Mere transport between complex embeddings would not give (b). See \cite[Conjectures 5.4.2 and 5.4.7]{Lin} for the distinction. The internal declarations and their intended interpretation go beyond the listed Comparator targets. We have not independently verified their formal proofs or their complete bridge to conventional cohomology. We therefore retain \ref{period} explicitly. The paper also takes \ref{integral} as an input and, for Corollary~\ref{cor:mixed}, the additional mixed assertions specified there.
+
+\paragraph{Attribution and scope.}
+The Hodge-maximality condition, the construction of the cover and the local lifting method have precedents in \cite{CM,Lin,W95,W02}. Our proposed deduction identifies its integral image with the large-prime Galois image after one extension, computes the quotients and transfers the result to finitely generated fields and compatible quotients. It requires no GRH or assumption on the signature of the ground field. The arguments here do not prove an unconditional Mumford--Tate theorem. This draft was developed with AI assistance and has not received independent mathematical review.
+
+\begin{thebibliography}{99}
+\bibitem{CM} A. Cadoret and B. Moonen.
+\href{https://arxiv.org/abs/1508.06426}{Integral and adelic aspects of the Mumford--Tate conjecture}.
+See \S2, in particular Conjecture 2.5.
+\bibitem{Canli} \href{https://github.com/arhancanli/langlands-research/blob/4df044874a565374987b75231cb1a359c3b7d993/claims/adelic.tex}{Adelic maximality for cohomology and polarizable automorphic systems}.
+Public research draft, 23 December 2026.
+\bibitem{Steinberg} B. Casselman.
+\href{https://personal.math.ubc.ca/~cass/research/pdf/SU3.pdf}{Generation of quasi-split groups by unipotents}. 2012.
+\bibitem{Conrad} B. Conrad.
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{Lifting global representations with local properties}.
+Theorem 6.2 and Appendix B.
+\bibitem{Deligne} P. Deligne.
+\href{https://www.numdam.org/article/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II}.
+Publ. Math. IH\'ES 40 (1971).
+\bibitem{GP} W. Gajda and S. Petersen.
+\href{https://arxiv.org/abs/1103.2893}{Independence of $\ell$-adic Galois representations over function fields}.
+\bibitem{Pure} D. Goel.
+\href{https://github.com/david44hello/paper_integral-mumford-tate-arithmetic-brauer-groups/blob/7b6b4bf51b87889f38aa623505723f73c1c6addf/paper/integral_mumford_tate_arithmetic_brauer_groups_v3.tex}{The integral Mumford--Tate conjecture holds across all primes, arithmetic Brauer groups are finite}. Preprint, v3.
+\bibitem{Mixed} D. Goel.
+\href{https://github.com/david44hello/paper_integral-mumford-tate-mixed-motives/blob/c9be9f38715cc2fa10a478012118efa5591d67e1/integral_mumford_tate_mixed_motives_v5.tex}{Integral Mumford--Tate conjecture proven for mixed motives}. Preprint, v5.
+\bibitem{HL} C.-Y. Hui and M. Larsen.
+\href{https://arxiv.org/abs/1312.3812}{Adelic openness without the Mumford--Tate conjecture}.
+\bibitem{Lin} A. Lin.
+\href{https://arxiv.org/abs/2510.10403}{Finiteness of heights in isogeny classes of motives with semistable reduction}. See \S\S5.2 and 5.4.
+\bibitem{Archive} OpenAI.
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence}{Arithmetic tensor geometry, periods and transcendence}. Lean source, revision \texttt{d8a83e95f278}, family 382.
+See also the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md}{scope guide}.
+\bibitem{W95} J.-P. Wintenberger.
+\href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0120/LOG_0032.pdf}{Rel\`evement selon une isog\'enie de syst\`emes $\ell$-adiques de repr\'esentations galoisiennes associ\'es aux motifs}. Invent. Math. 120 (1995).
+\bibitem{W02} J.-P. Wintenberger.
+\href{https://hal.science/hal-00129650v1/file/00036.pdf}{Une extension de la th\'eorie de la multiplication complexe}. J. Reine Angew. Math. 552 (2002).
+\end{thebibliography}
+\end{document}
